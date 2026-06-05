@@ -1,0 +1,120 @@
+"use client";
+
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { authApi } from "@/lib/auth";
+import { useAuthStore } from "@/store/auth.store";
+import { useRouter } from "next/navigation";
+import { useTranslations, useLocale } from "next-intl";
+import Link from "next/link";
+
+export default function LoginPage() {
+  const t = useTranslations("auth");
+  const locale = useLocale();
+  const router = useRouter();
+  const { setAuth } = useAuthStore();
+
+  const LoginSchema = z.object({
+    email: z.string().email(t("invalidEmail")),
+    password: z.string().min(8, t("minPassword")),
+  });
+
+  type LoginForm = z.infer<typeof LoginSchema>;
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+    setError,
+  } = useForm<LoginForm>({
+    resolver: zodResolver(LoginSchema),
+  });
+
+  const onSubmit = async (data: LoginForm) => {
+    try {
+      const res = await authApi.login(data);
+      const me = await authApi.me();
+      if (res && res.access_token) {
+        setAuth(me, res.access_token);
+
+        if (me.role === "ADMIN") {
+          router.push(`/${locale}/admin`);
+        } else {
+          router.push(`/${locale}`);
+        }
+        return;
+      }
+    } catch {
+      setError("root", { message: t("loginError") });
+    }
+  };
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-black">
+      <div className="bg-green-800 p-8 rounded-2xl shadow-md w-full max-w-md">
+        <h1 className="text-2xl font-bold text-center mb-6">{t("login")}</h1>
+
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+          <div>
+            <label className="block text-sm font-medium mb-1">
+              {t("email")}
+            </label>
+            <input
+              {...register("email")}
+              type="email"
+              placeholder="email@example.com"
+              className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-black"
+            />
+            {errors.email && (
+              <p className="text-red-500 text-sm mt-1">
+                {errors.email.message}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium mb-1">
+              {t("password")}
+            </label>
+            <input
+              {...register("password")}
+              type="password"
+              placeholder="••••••••"
+              className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-black"
+            />
+            {errors.password && (
+              <p className="text-red-500 text-sm mt-1">
+                {errors.password.message}
+              </p>
+            )}
+          </div>
+
+          {errors.root && (
+            <p className="text-red-500 text-sm text-center">
+              {errors.root.message}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="w-full bg-black text-white py-2 rounded-lg hover:bg-gray-800 transition disabled:opacity-50"
+          >
+            {isSubmitting ? "..." : t("login")}
+          </button>
+        </form>
+
+        <p className="text-center text-sm mt-4">
+          {t("noAccount")}{" "}
+          <Link
+            href={`/${locale}/register`}
+            className="font-semibold underline"
+          >
+            {t("register")}
+          </Link>
+        </p>
+      </div>
+    </div>
+  );
+}

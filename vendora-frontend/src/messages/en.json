@@ -1,0 +1,45 @@
+{
+  "nav": {
+    "women": "Women",
+    "men": "Men",
+    "kids": "Kids",
+    "products": "All Products",
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout",
+    "search": "Search..."
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Password",
+    "phone": "Phone",
+    "login": "Login",
+    "register": "Register",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "invalidEmail": "Invalid email",
+    "minPassword": "Min 8 characters",
+    "invalidPhone": "Invalid phone number",
+    "loginError": "Invalid email or password",
+    "registerError": "Email already exists"
+  },
+  "home": {
+    "title": "Welcome to Vendora",
+    "subtitle": "Discover amazing products at great prices",
+    "shopNow": "Shop Now",
+    "fastDelivery": "Fast Delivery",
+    "fastDeliveryDesc": "Get your orders delivered quickly",
+    "securePayment": "Secure Payment",
+    "securePaymentDesc": "Your payments are always safe",
+    "qualityProducts": "Quality Products",
+    "qualityProductsDesc": "Only the best products for you"
+  },
+
+  "products": {
+    "title": "All Products",
+    "addToCart": "Add to Cart",
+    "noProducts": "No products found",
+    "price": "Price",
+    "pieces": "{count} pieces available"
+  }
+}

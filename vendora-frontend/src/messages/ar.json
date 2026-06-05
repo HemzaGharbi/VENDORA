@@ -1,0 +1,45 @@
+{
+  "nav": {
+    "women": "نساء",
+    "men": "رجال",
+    "kids": "أطفال",
+    "products": "كل المنتجات",
+    "login": "تسجيل الدخول",
+    "register": "إنشاء حساب",
+    "logout": "تسجيل الخروج",
+    "search": "ابحث..."
+  },
+  "auth": {
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "phone": "رقم الهاتف",
+    "login": "تسجيل الدخول",
+    "register": "إنشاء حساب",
+    "noAccount": "ليس لديك حساب؟",
+    "haveAccount": "لديك حساب بالفعل؟",
+    "invalidEmail": "بريد إلكتروني غير صحيح",
+    "minPassword": "8 أحرف على الأقل",
+    "invalidPhone": "رقم هاتف غير صحيح",
+    "loginError": "بريد إلكتروني أو كلمة مرور غير صحيحة",
+    "registerError": "البريد الإلكتروني مستخدم بالفعل"
+  },
+  "home": {
+    "title": "مرحباً بك في فيندورا",
+    "subtitle": "اكتشف منتجات رائعة بأسعار مميزة",
+    "shopNow": "تسوق الآن",
+    "fastDelivery": "توصيل سريع",
+    "fastDeliveryDesc": "احصل على طلباتك بسرعة",
+    "securePayment": "دفع آمن",
+    "securePaymentDesc": "مدفوعاتك دائماً آمنة",
+    "qualityProducts": "منتجات عالية الجودة",
+    "qualityProductsDesc": "أفضل المنتجات لك فقط"
+  },
+
+  "products": {
+    "title": "كل المنتجات",
+    "addToCart": "أضف للسلة",
+    "noProducts": "لا توجد منتجات",
+    "price": "السعر",
+    "pieces": "قطعة متوفرة {count}"
+  }
+}
