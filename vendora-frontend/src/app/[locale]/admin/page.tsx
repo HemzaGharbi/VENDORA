@@ -23,7 +23,7 @@ export default function AdminDashboard() {
           orderApi.getMyOrders(),
           api.get("/users"),
         ]);
-        setTotalProducts(products.length);
+        setTotalProducts(products.products.length);
         setTotalOrders(orders.length);
         setTotalUsers(users.data.length);
       } catch (error) {
