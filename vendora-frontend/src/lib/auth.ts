@@ -46,7 +46,7 @@ export const authApi = {
   },
 
   logout: async () => {
-    const res = await api.post("auth/logout");
+    const res = await api.post("/auth/logout");
     delete api.defaults.headers.common["Authorization"];
     return res.data;
   },

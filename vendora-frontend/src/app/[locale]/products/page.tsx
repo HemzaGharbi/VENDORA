@@ -1,74 +1,95 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { useTranslations, useLocale } from "next-intl";
-import { productsApi, Product } from "@/lib/products";
-import { cartApi } from "@/lib/cart";
-import { useAuthStore } from "@/store/auth.store";
+import { productsApi, Product, ProductType } from "@/lib/products";
+import { useCart } from "@/hooks/useCart";
 import Link from "next/link";
 import Image from "next/image";
-import { ShoppingBag } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { ShoppingBag, Search } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+
+const TYPES: { label: string; value: ProductType | "ALL" }[] = [
+  { label: "all", value: "ALL" },
+  { label: "men", value: "MEN" },
+  { label: "women", value: "WOMEN" },
+  { label: "unisex", value: "UNISEX" },
+  { label: "kids", value: "KIDS" },
+];
 
 export default function ProductsPage() {
   const t = useTranslations("products");
   const locale = useLocale();
-  const router = useRouter();
-  const { user } = useAuthStore();
+  const { addToCart, addingId } = useCart();
 
   const [products, setProducts] = useState<Product[]>([]);
+  const [activeType, setActiveType] = useState<ProductType | "ALL">("ALL");
+  const searchParams = useSearchParams();
+  const urlSearch = searchParams.get("search") ?? "";
+  const [searchQuery, setSearchQuery] = useState(urlSearch);
+
   const [loading, setLoading] = useState(true);
-  const [addingId, setAddingId] = useState<string | null>(null);
 
-  useEffect(() => {
-    const fetchProducts = async () => {
-      try {
-        const data = await productsApi.findAll();
-
-        if (data && Array.isArray(data)) {
-          setProducts(data);
-        } else {
-          console.warn("Backend did not return an array:", data);
-          setProducts([]);
-        }
-      } catch (error) {
-        console.error("Error fetching products from API:", error);
-        setProducts([]);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchProducts();
-  }, []);
-
-  const handleAddToCart = async (productId: string) => {
-    if (!user) {
-      router.push("/login");
-      return;
-    }
+  const fetchProducts = useCallback(async (search?: string, type?: string) => {
     try {
-      setAddingId(productId);
-      await cartApi.addToCart(productId, 1);
+      setLoading(true);
+      const data = await productsApi.findAll(search, type);
+      setProducts(data.products);
     } catch (error) {
       console.error(error);
+      setProducts([]);
     } finally {
-      setAddingId(null);
+      setLoading(false);
     }
-  };
+  }, []);
 
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-black text-white">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-amber-400"></div>
-      </div>
-    );
-  }
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      void fetchProducts(searchQuery, activeType);
+    }, 400);
+
+    return () => clearTimeout(timer);
+  }, [searchQuery, activeType, fetchProducts]);
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-10">
-      <h1 className="text-3xl font-bold mb-8 text-amber-400">{t("title")}</h1>
+      <h1 className="text-3xl font-bold mb-6 text-amber-400">{t("title")}</h1>
 
-      {!Array.isArray(products) || products.length === 0 ? (
+      <div className="relative mb-6">
+        <Search
+          size={18}
+          className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500"
+        />
+        <input
+          type="text"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder="Search products..."
+          className="w-full bg-zinc-900 border border-zinc-800 rounded-xl pl-12 pr-4 py-3 text-white focus:outline-none focus:ring-1 focus:ring-amber-400"
+        />
+      </div>
+
+      <div className="flex gap-2 mb-8 flex-wrap">
+        {TYPES.map((type) => (
+          <button
+            key={type.value}
+            onClick={() => setActiveType(type.value)}
+            className={`px-4 py-2 rounded-full text-sm font-semibold transition ${
+              activeType === type.value
+                ? "bg-amber-400 text-black"
+                : "bg-zinc-800 text-zinc-400 hover:text-white"
+            }`}
+          >
+            {t(type.label)}
+          </button>
+        ))}
+      </div>
+
+      {loading ? (
+        <div className="flex items-center justify-center py-20">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-amber-400"></div>
+        </div>
+      ) : products.length === 0 ? (
         <p className="text-gray-500 text-center py-10 bg-zinc-900 rounded-2xl border border-zinc-800">
           {t("noProducts")}
         </p>
@@ -101,19 +122,19 @@ export default function ProductsPage() {
                   <h3 className="font-semibold text-lg mb-1 hover:underline text-zinc-100 truncate">
                     {product.title}
                   </h3>
-                  <h3 className="font-semibold text-lg mb-1 hover:underline text-zinc-100 truncate">
+                  <p className="text-zinc-400 text-sm mb-3 truncate">
                     {product.description}
-                  </h3>
+                  </p>
+                  <p className="text-green-700 font-bold text-sm mb-3 truncate">
+                    {product.stock} ✓ in Stock
+                  </p>
                 </Link>
-                <p className="text-zinc-400 text-sm mb-3">
-                  {t("pieces", { count: product.stock })}
-                </p>
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-xl text-amber-400">
-                    ${product.price}
+                    {product.price} DZ
                   </span>
                   <button
-                    onClick={() => handleAddToCart(product.id)}
+                    onClick={() => addToCart(product.id)}
                     disabled={addingId === product.id}
                     className="bg-amber-400 text-black p-2.5 rounded-xl hover:bg-amber-300 transition disabled:opacity-50"
                   >

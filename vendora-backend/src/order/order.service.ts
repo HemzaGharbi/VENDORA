@@ -5,10 +5,14 @@ import {
 } from '@nestjs/common';
 import { PrismaService } from 'prisma/prisma.service';
 import { UpdateOrderStatusDto } from './order.dto';
+import { NotificationService } from 'src/notification/notification.service'; // ✅
 
 @Injectable()
 export class OrderService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly notification: NotificationService, // ✅
+  ) {}
 
   async createFromCart(userId: string, addressId: string) {
     const address = await this.prisma.address.findFirst({
@@ -37,7 +41,7 @@ export class OrderService {
       return sum + item.product.price * item.quantity;
     }, 0);
 
-    return await this.prisma.$transaction(async (tx) => {
+    const order = await this.prisma.$transaction(async (tx) => {
       for (const item of cart.items) {
         const dbProduct = await tx.product.findUnique({
           where: { id: item.productId },
@@ -55,7 +59,7 @@ export class OrderService {
         });
       }
 
-      const order = await tx.order.create({
+      const createdOrder = await tx.order.create({
         data: {
           userId,
           addressId,
@@ -79,8 +83,46 @@ export class OrderService {
         where: { cartId: cart.id },
       });
 
-      return order;
+      return createdOrder;
     });
+
+    // ✅ بعد نجاح الـ transaction، نعمل إشعار لكل Vendor
+    await this.notifyVendors(order);
+
+    return order;
+  }
+
+  // ✅ إشعار داخلي لكل Vendor عنده منتج في الطلب
+  private async notifyVendors(order: {
+    id: string;
+    items: {
+      quantity: number;
+      price: number;
+      product: { title: string; vendorId: string };
+    }[];
+  }) {
+    const vendorIds = [
+      ...new Set(order.items.map((item) => item.product.vendorId)),
+    ];
+
+    for (const vendorId of vendorIds) {
+      const vendorItems = order.items.filter(
+        (item) => item.product.vendorId === vendorId,
+      );
+
+      const total = vendorItems.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0,
+      );
+
+      const itemsList = vendorItems
+        .map((item) => `${item.product.title} x${item.quantity}`)
+        .join(', ');
+
+      const message = `New order received: ${itemsList} — Total: $${total.toFixed(2)}`;
+
+      await this.notification.create(vendorId, message, order.id);
+    }
   }
 
   async getMyOrders(userId: string) {
@@ -106,6 +148,36 @@ export class OrderService {
     });
     if (!order) throw new NotFoundException('Order not found');
     return order;
+  }
+
+  async getVendorOrders(vendorId: string) {
+    const orders = await this.prisma.order.findMany({
+      where: {
+        items: {
+          some: {
+            product: { vendorId },
+          },
+        },
+      },
+      include: {
+        user: { select: { id: true, email: true, phone: true } },
+        items: {
+          where: {
+            product: { vendorId },
+          },
+          include: { product: true },
+        },
+      },
+      orderBy: { createdAt: 'desc' },
+    });
+
+    return orders.map((order) => ({
+      ...order,
+      user: {
+        ...order.user,
+        phone: order.user.phone.toString(),
+      },
+    }));
   }
 
   async getAllOrders() {
@@ -140,6 +212,34 @@ export class OrderService {
           data: { status: 'CANCELLED' },
         });
       });
+    }
+
+    return this.prisma.order.update({
+      where: { id: orderId },
+      data: { status: dto.status },
+    });
+  }
+
+  async updateStatusByVendor(
+    vendorId: string,
+    orderId: string,
+    dto: UpdateOrderStatusDto,
+  ) {
+    const order = await this.prisma.order.findFirst({
+      where: {
+        id: orderId,
+        items: {
+          some: {
+            product: { vendorId },
+          },
+        },
+      },
+    });
+
+    if (!order) {
+      throw new NotFoundException(
+        'Order not found or you do not have access to it',
+      );
     }
 
     return this.prisma.order.update({

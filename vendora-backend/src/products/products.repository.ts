@@ -17,8 +17,8 @@ export class ProductsRepository {
       data: {
         title: createProductDto.title,
         description: createProductDto.description || '',
-        price: createProductDto.price,
-        stock: createProductDto.stock || 0,
+        price: Number(createProductDto.price),
+        stock: Number(createProductDto.stock) || 0,
         images: createProductDto.images,
         categoryId: createProductDto.categoryId,
         vendorId: vendorId,
@@ -35,12 +35,12 @@ export class ProductsRepository {
       categoryId,
       minPrice,
       maxPrice,
+      type,
       page = 1,
       limit = 15,
     } = query;
 
     const skip = (page - 1) * limit;
-
     const where: any = {};
 
     if (search) {
@@ -50,9 +50,9 @@ export class ProductsRepository {
       ];
     }
 
-    if (categoryId) {
-      where.categoryId = categoryId;
-    }
+    if (categoryId) where.categoryId = categoryId;
+
+    if (type && type !== 'ALL') where.type = type;
 
     if (minPrice !== undefined || maxPrice !== undefined) {
       where.price = {};
@@ -127,13 +127,11 @@ export class ProductsRepository {
 
     let totalRevenue = 0;
     let totalSold = 0;
-
     const uniqueOrderIds = new Set<string>();
 
     orderItems.forEach((item) => {
       totalRevenue += item.price * item.quantity;
       totalSold += item.quantity;
-
       if (
         item.order.status === 'PENDING' ||
         item.order.status === 'CONFIRMED'

@@ -1,4 +1,5 @@
 import api from "./api";
+export type ProductType = "MEN" | "WOMEN" | "KIDS" | "UNISEX";
 
 export interface Product {
   id: string;
@@ -7,6 +8,7 @@ export interface Product {
   price: number;
   stock: number;
   images: string[];
+  type: ProductType;
   categoryId: string;
   category: {
     id: string;
@@ -14,13 +16,26 @@ export interface Product {
   };
 }
 
+export interface ProductsResponse {
+  products: Product[];
+  meta: {
+    totalItems: number;
+    itemCount: number;
+    itemsPerPage: number;
+    totalPages: number;
+    currentPage: number;
+  };
+}
+
 export const productsApi = {
-  findAll: async (): Promise<Product[]> => {
-    const res = await api.get("/products");
-    if (res.data && res.data.products) {
-      return res.data.products;
-    }
-    return [];
+  findAll: async (
+    search?: string,
+    type?: string,
+  ): Promise<ProductsResponse> => {
+    const res = await api.get("/products", {
+      params: { search, type: type === "ALL" ? undefined : type },
+    });
+    return res.data;
   },
 
   findOne: async (id: string): Promise<Product> => {

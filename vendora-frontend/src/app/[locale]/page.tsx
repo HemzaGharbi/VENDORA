@@ -1,7 +1,6 @@
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 
-
 export default function HomePage() {
   const t = useTranslations("home");
 
@@ -20,7 +19,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      
       <section className="max-w-7xl mx-auto px-4 py-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="bg-white p-6 rounded-2xl shadow-sm text-center">

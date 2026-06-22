@@ -51,6 +51,24 @@ export class OrderController {
     return this.service.getAllOrders();
   }
 
+  @Get('vendor/all')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('VENDOR', 'ADMIN')
+  getVendorOrders(@CurrentUser() user: User) {
+    return this.service.getVendorOrders(user.id);
+  }
+
+  @Patch('vendor/:id/status')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('VENDOR', 'ADMIN')
+  updateStatusByVendor(
+    @CurrentUser() user: User,
+    @Param('id') id: string,
+    @Body() dto: UpdateOrderStatusDto,
+  ) {
+    return this.service.updateStatusByVendor(user.id, id, dto);
+  }
+
   @Patch('admin/:id/status')
   @UseGuards(RolesGuard)
   @Roles('ADMIN')

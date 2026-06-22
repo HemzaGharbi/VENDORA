@@ -8,6 +8,7 @@ import { useAuthStore } from "@/store/auth.store";
 import { useRouter } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
 import Link from "next/link";
+import { toast } from "sonner";
 
 export default function RegisterPage() {
   const t = useTranslations("auth");
@@ -16,9 +17,10 @@ export default function RegisterPage() {
   const { setAuth } = useAuthStore();
 
   const RegisterSchema = z.object({
-    email: z.string().email(t("invalidEmail")),
+    email: z.email(t("invalidEmail")),
     phone: z.string().min(10, t("invalidPhone")),
     password: z.string().min(8, t("minPassword")),
+    role: z.enum(["USER", "VENDOR"]),
   });
 
   type RegisterForm = z.infer<typeof RegisterSchema>;
@@ -38,20 +40,24 @@ export default function RegisterPage() {
         ...data,
         phone: Number(data.phone),
       });
-      if (res) {
-        router.push("/");
+
+      if (res && res.access_token) {
+        localStorage.setItem("auth-token", res.access_token);
+
+        const me = await authApi.me();
+        setAuth(me, res.access_token);
+        toast.success("Account created successfully!");
+        router.push(`/${locale}`);
       }
-      const me = await authApi.me();
-      setAuth(me, res.access_token);
-      router.push(`/${locale}`);
     } catch {
+      toast.error(t("registerError"));
       setError("root", { message: t("registerError") });
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-black">
-      <div className="bg-green-800 p-8 rounded-2xl shadow-md w-full max-w-md">
+    <div className="min-h-screen flex items-center justify-center text-black bg-black">
+      <div className="bg-white p-8 rounded-2xl shadow-md w-full max-w-md">
         <h1 className="text-2xl font-bold text-center mb-6">{t("register")}</h1>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
@@ -79,7 +85,7 @@ export default function RegisterPage() {
             <input
               {...register("phone")}
               type="text"
-              placeholder="01012345678"
+              placeholder="0552457896"
               className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-black"
             />
             {errors.phone && (
@@ -111,6 +117,19 @@ export default function RegisterPage() {
               {errors.root.message}
             </p>
           )}
+          <div>
+            <label className="block text-sm font-medium mb-1">
+            {t("AccountType")}
+            </label>
+            <select
+              {...register("role")}
+              className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-black"
+              defaultValue={"USER"}
+            >
+              <option value="USER">{t("USER")}</option>
+              <option value="VENDOR">{t("VENDOR")}</option>
+            </select>
+          </div>
 
           <button
             type="submit"
@@ -121,9 +140,9 @@ export default function RegisterPage() {
           </button>
         </form>
 
-        <p className="text-center text-sm mt-4">
-          {t("haveAccount")}{" "}
-          <Link href={`/${locale}/login`} className="font-semibold underline">
+        <p className="text-center text-sm mt-4 gap-2">
+           {t("haveAccount")}{" "}
+          <Link href={`/${locale}/login`} className="font-semibold p-4 underline">
             {t("login")}
           </Link>
         </p>

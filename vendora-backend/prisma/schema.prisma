@@ -41,6 +41,8 @@ model User {
   addresses Address[]
   reviews Review[]
   products  Product[]
+  wishlist Wishlist[]
+  notifications Notification[]
 }
 
 model Category {
@@ -76,6 +78,7 @@ model Product {
   cartItems   CartItem[]
   orderItem   OrderItem[]
   reviews    Review[]
+  wishlist Wishlist[]
 
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
@@ -160,4 +163,25 @@ model Review {
   updatedAt DateTime @updatedAt
 
   @@unique([userId, productId]) 
+}
+
+model Wishlist {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  productId String
+  product   Product  @relation(fields: [productId], references: [id])
+  createdAt DateTime @default(now())
+
+  @@unique([userId, productId])
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String  
+  user      User     @relation(fields: [userId], references: [id])
+  orderId   String?
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
 }

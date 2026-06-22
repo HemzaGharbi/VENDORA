@@ -8,7 +8,7 @@ import {
   Delete,
   UseGuards,
   UseInterceptors,
-  UploadedFile,
+  UploadedFiles,
   Query,
 } from '@nestjs/common';
 import { ProductsService } from './products.service';
@@ -18,9 +18,8 @@ import { AuthGuard } from '@nestjs/passport';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
 import { Roles } from 'src/common/decorator/roles.decorator';
-import { FileInterceptor } from '@nestjs/platform-express';
+import { FilesInterceptor } from '@nestjs/platform-express';
 import { CurrentUser } from 'src/common/decorator/current-user.decorator';
-import { GetProductsQueryDto } from './dto/get-products-query.dto';
 
 @Controller('/products')
 export class ProductsController {
@@ -32,20 +31,20 @@ export class ProductsController {
   @Post()
   @UseGuards(AuthGuard('jwt'), RolesGuard)
   @Roles('ADMIN', 'VENDOR')
-  @UseInterceptors(FileInterceptor('image'))
+  @UseInterceptors(FilesInterceptor('images', 3))
   async create(
-    @UploadedFile() file: Express.Multer.File,
+    @UploadedFiles() files: Express.Multer.File[],
     @Body() createProductDto: CreateProductDto,
     @CurrentUser() user: any,
   ) {
-    const uploadResult = await this.uploadService.uploadImage(file);
-    createProductDto.images = [uploadResult.secure_url];
+    const uploadResults = await this.uploadService.uploadMultipleImages(files);
+    createProductDto.images = uploadResults.map((r) => r.secure_url);
     return this.service.create(createProductDto, user);
   }
 
   @Get()
-  findAll(@Query() query: GetProductsQueryDto) {
-    return this.service.findAll(query);
+  findAll(@Query('search') search?: string, @Query('type') type?: string) {
+    return this.service.findAll(search, type);
   }
 
   @Get('/vendor/dashboard')
@@ -63,20 +62,21 @@ export class ProductsController {
   @Patch(':id')
   @UseGuards(AuthGuard('jwt'), RolesGuard)
   @Roles('ADMIN', 'VENDOR')
-  @UseInterceptors(FileInterceptor('image'))
+  @UseInterceptors(FilesInterceptor('images', 3))
   async update(
     @Param('id') id: string,
-    @UploadedFile() file: Express.Multer.File,
+    @UploadedFiles() files: Express.Multer.File[],
     @Body() updateProductDto: UpdateProductDto,
     @CurrentUser() user: any,
   ) {
-    if (file) {
-      const uploadResult = await this.uploadService.uploadImage(file);
-      updateProductDto.images = [uploadResult.secure_url];
+    if (files && files.length > 0) {
+      const uploadResults =
+        await this.uploadService.uploadMultipleImages(files);
+      updateProductDto.images = uploadResults.map((r) => r.secure_url);
     }
-
     return this.service.update(id, updateProductDto, user);
   }
+
   @Delete(':id')
   @UseGuards(AuthGuard('jwt'), RolesGuard)
   @Roles('ADMIN', 'VENDOR')

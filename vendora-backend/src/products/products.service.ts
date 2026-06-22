@@ -6,7 +6,6 @@ import {
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
 import { ProductsRepository } from './products.repository';
-import { GetProductsQueryDto } from './dto/get-products-query.dto';
 
 @Injectable()
 export class ProductsService {
@@ -16,8 +15,8 @@ export class ProductsService {
     return this.repo.create(createProductDto, currentUser.id as string);
   }
 
-  async findAll(query: GetProductsQueryDto) {
-    return this.repo.findAll(query);
+  async findAll(search?: string, type?: string) {
+    return this.repo.findAll({ search, type });
   }
 
   async findOne(id: string) {
@@ -33,6 +32,10 @@ export class ProductsService {
 
     if (currentUser.role !== 'ADMIN' && product.vendorId !== currentUser.id) {
       throw new ForbiddenException('You can only update your own products');
+    }
+
+    if (!updateData.images || updateData.images.length === 0) {
+      updateData.images = product.images;
     }
 
     return this.repo.update(id, updateData);

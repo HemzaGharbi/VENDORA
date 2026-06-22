@@ -42,4 +42,17 @@ export class UploadService {
       uploadStream.end(file.buffer);
     });
   }
+  async uploadMultipleImages(
+    files: Express.Multer.File[],
+  ): Promise<UploadApiResponse[]> {
+    if (!files || files.length === 0) {
+      throw new BadRequestException('No files provided');
+    }
+    if (files.length > 3) {
+      throw new BadRequestException('Maximum 3 images allowed');
+    }
+
+    const uploadPromises = files.map((file) => this.uploadImage(file));
+    return Promise.all(uploadPromises);
+  }
 }

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import type { Metadata } from "next";
 import Navbar from "@/components/navbar";
+import { Toaster } from "sonner";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -25,13 +26,19 @@ export default async function LocaleLayout({
   }
 
   const messages = await getMessages();
+  const isRTL = locale === "ar";
 
   return (
-    <html lang={locale}>
+    <html lang={locale} dir={isRTL ? "rtl" : "ltr"}>
       <body>
         <NextIntlClientProvider messages={messages}>
           <Navbar />
           <main>{children}</main>
+          <Toaster
+            position={isRTL ? "top-left" : "top-right"}
+            theme="dark"
+            richColors
+          />
         </NextIntlClientProvider>
       </body>
     </html>

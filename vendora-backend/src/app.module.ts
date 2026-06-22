@@ -11,6 +11,8 @@ import { OrderModule } from './order/order.module';
 import { AddressModule } from './address/address.module';
 import { ReviewModule } from './review/review.module';
 import { UploadModule } from './upload/upload.module';
+import { WishlistModule } from './wishlist/wishlist.module';
+import { NotificationModule } from './notification/notification.module';
 
 @Module({
   imports: [
@@ -25,6 +27,9 @@ import { UploadModule } from './upload/upload.module';
     AddressModule,
     ReviewModule,
     UploadModule,
+    WishlistModule,
+    WishlistModule,
+    NotificationModule,
   ],
   controllers: [AppController],
   providers: [AppService],

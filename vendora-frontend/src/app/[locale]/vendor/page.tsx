@@ -1,0 +1,161 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
+import { vendorApi, VendorDashboard } from "@/lib/vendor";
+import { DollarSign, Package, Clock } from "lucide-react";
+
+export default function VendorDashboardPage() {
+  const t = useTranslations("vendor");
+
+  const [data, setData] = useState<VendorDashboard | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const loadDashboard = async () => {
+      try {
+        const res = await vendorApi.getDashboard();
+        setData(res);
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    void loadDashboard();
+  }, []);
+
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case "PENDING":
+        return "text-yellow-400 bg-yellow-400/10";
+      case "CONFIRMED":
+        return "text-blue-400 bg-blue-400/10";
+      case "SHIPPED":
+        return "text-purple-400 bg-purple-400/10";
+      case "DELIVERED":
+        return "text-green-400 bg-green-400/10";
+      case "CANCELLED":
+        return "text-red-400 bg-red-400/10";
+      default:
+        return "text-zinc-400 bg-zinc-400/10";
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center h-64">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-amber-400"></div>
+      </div>
+    );
+  }
+
+  if (!data) return null;
+
+  const stats = [
+    {
+      label: t("totalRevenue"),
+      value: `$${data.metrics.totalRevenue.toFixed(2)}`,
+      icon: DollarSign,
+      color: "text-amber-400",
+      bg: "bg-amber-400/10",
+    },
+    {
+      label: t("totalSold"),
+      value: data.metrics.totalProductsSold,
+      icon: Package,
+      color: "text-blue-400",
+      bg: "bg-blue-400/10",
+    },
+    {
+      label: t("pendingOrders"),
+      value: data.metrics.pendingOrders,
+      icon: Clock,
+      color: "text-yellow-400",
+      bg: "bg-yellow-400/10",
+    },
+  ];
+
+  return (
+    <div>
+      <h1 className="text-3xl font-bold text-amber-400 mb-8">
+        {t("dashboard")}
+      </h1>
+
+      {/* Stats */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        {stats.map((stat) => (
+          <div
+            key={stat.label}
+            className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6"
+          >
+            <div
+              className={`w-12 h-12 ${stat.bg} rounded-xl flex items-center justify-center mb-4`}
+            >
+              <stat.icon size={24} className={stat.color} />
+            </div>
+            <p className="text-zinc-400 text-sm mb-1">{stat.label}</p>
+            <p className={`text-3xl font-bold ${stat.color}`}>{stat.value}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* Recent Sales */}
+      <h2 className="text-xl font-semibold mb-4">{t("recentSales")}</h2>
+
+      {data.recentSales.length === 0 ? (
+        <p className="text-zinc-500 text-center py-10 bg-zinc-900 rounded-2xl border border-zinc-800">
+          {t("noSales")}
+        </p>
+      ) : (
+        <div className="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden">
+          <table className="w-full">
+            <thead>
+              <tr className="border-b border-zinc-800">
+                <th className="text-left p-4 text-zinc-400 text-sm">
+                  {t("product")}
+                </th>
+                <th className="text-left p-4 text-zinc-400 text-sm">
+                  {t("quantity")}
+                </th>
+                <th className="text-left p-4 text-zinc-400 text-sm">
+                  {t("price")}
+                </th>
+                <th className="text-left p-4 text-zinc-400 text-sm">
+                  {t("status")}
+                </th>
+                <th className="text-left p-4 text-zinc-400 text-sm">
+                  {t("date")}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.recentSales.map((sale, index) => (
+                <tr
+                  key={`${sale.orderId}-${index}`}
+                  className="border-b border-zinc-800 hover:bg-zinc-800/50 transition"
+                >
+                  <td className="p-4 text-zinc-100">{sale.productTitle}</td>
+                  <td className="p-4 text-zinc-300">{sale.quantity}</td>
+                  <td className="p-4 text-amber-400 font-semibold">
+                    ${sale.price}
+                  </td>
+                  <td className="p-4">
+                    <span
+                      className={`text-xs px-2 py-1 rounded-full font-semibold ${getStatusColor(sale.status)}`}
+                    >
+                      {sale.status}
+                    </span>
+                  </td>
+                  <td className="p-4 text-zinc-400 text-sm">
+                    {new Date(sale.createdAt).toLocaleDateString()}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}

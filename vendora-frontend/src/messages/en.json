@@ -21,7 +21,10 @@
     "minPassword": "Min 8 characters",
     "invalidPhone": "Invalid phone number",
     "loginError": "Invalid email or password",
-    "registerError": "Email already exists"
+    "registerError": "Email already exists",
+    "USER": "Customer",
+    "VENDOR": "Seller",
+    "AccountType": "Account Type"
   },
   "home": {
     "title": "Welcome to Vendora",
@@ -40,6 +43,137 @@
     "addToCart": "Add to Cart",
     "noProducts": "No products found",
     "price": "Price",
-    "pieces": "{count} pieces available"
+    "pieces": "{count} pieces available",
+    "all": "All",
+    "men": "Men",
+    "women": "Women",
+    "unisex": "Unisex",
+    "kids": "Kids",
+    "inStock": "In Stock",
+    "outOfStock": "Out of Stock",
+    "category": "Category",
+    "type": "Type",
+    "description": "Description",
+    "reviews": "Reviews",
+    "noReviews": "No reviews yet",
+    "backToProducts": "Back to Products"
+  },
+
+  "cart": {
+    "title": "My Cart",
+    "empty": "Your cart is empty",
+    "total": "Total",
+    "checkout": "Checkout",
+    "remove": "Remove",
+    "continueShopping": "Continue Shopping",
+    "quantity": "Quantity"
+  },
+
+  "checkout": {
+    "title": "Checkout",
+    "selectAddress": "Select Delivery Address",
+    "noAddresses": "No addresses found",
+    "addAddress": "Add New Address",
+    "placeOrder": "Place Order",
+    "orderSuccess": "Order placed successfully!",
+    "orderError": "Failed to place order",
+    "street": "Street",
+    "city": "City",
+    "country": "Country",
+    "phone": "Phone",
+    "default": "Default"
+  },
+
+  "orders": {
+    "title": "My Orders",
+    "noOrders": "No orders yet",
+    "status": "Status",
+    "total": "Total",
+    "date": "Date",
+    "cancel": "Cancel Order",
+    "continueShopping": "Continue Shopping",
+    "PENDING": "Pending",
+    "CONFIRMED": "Confirmed",
+    "SHIPPED": "Shipped",
+    "DELIVERED": "Delivered",
+    "CANCELLED": "Cancelled",
+    "orderCancelled": "Order cancelled",
+    "errorCancelled": "Failed to cancel order"
+  },
+
+  "profile": {
+    "title": "My Profile",
+    "email": "Email",
+    "phone": "Phone",
+    "role": "Role",
+    "edit": "Edit Profile",
+    "save": "Save Changes",
+    "cancel": "Cancel",
+    "changePassword": "Change Password",
+    "oldPassword": "Old Password",
+    "newPassword": "New Password",
+    "updateSuccess": "Updated successfully",
+    "updateError": "Update failed",
+    "addresses": "My Addresses",
+    "addAddress": "Add Address",
+    "street": "Street",
+    "city": "City",
+    "country": "Country",
+    "phone2": "Phone",
+    "default": "Default",
+    "setDefault": "Set as Default",
+    "delete": "Delete",
+    "addressAdded": "Address Added",
+    "addressRemovedError": "Failed to remove address"
+  },
+
+  "admin": {
+    "dashboard": "Dashboard",
+    "products": "Products",
+    "orders": "Orders",
+    "users": "Users",
+    "totalProducts": "Total Products",
+    "totalOrders": "Total Orders",
+    "totalUsers": "Total Users",
+    "addProduct": "Add Product",
+    "editProduct": "Edit Product",
+    "deleteProduct": "Delete Product",
+    "updateStatus": "Update Status",
+    "confirmDelete": "Are you sure?",
+    "title": "Title",
+    "price": "Price",
+    "stock": "Stock",
+    "category": "Category",
+    "type": "Type",
+    "image": "Image",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit"
+  },
+
+  "wishlist": {
+    "title": "My Wishlist",
+    "empty": "Your wishlist is empty",
+    "remove": "Remove",
+    "addToCart": "Add to Cart",
+    "continueShopping": "Continue Shopping",
+    "RemovedFromWishlist": "Removed from wishlist",
+    "FailedToRemoveItem": "Failed To Remove Item"
+  },
+
+  "vendor": {
+    "dashboard": "Vendor Dashboard",
+    "myProducts": "My Products",
+    "totalRevenue": "Total Revenue",
+    "totalSold": "Products Sold",
+    "pendingOrders": "Pending Orders",
+    "recentSales": "Recent Sales",
+    "noSales": "No sales yet",
+    "product": "Product",
+    "quantity": "Quantity",
+    "price": "Price",
+    "status": "Status",
+    "date": "Date"
   }
 }

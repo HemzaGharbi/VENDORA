@@ -10,10 +10,13 @@ import {
   Heart,
   ShoppingBag,
   LayoutDashboard,
+  Package,
+  Menu,
+  X,
 } from "lucide-react";
 import { useTranslations, useLocale } from "next-intl";
-import { useState } from "react";
 import LanguageSwitcher from "./language.switcher";
+import { useState } from "react";
 
 export default function Navbar() {
   const { user, logout } = useAuthStore();
@@ -21,17 +24,27 @@ export default function Navbar() {
   const t = useTranslations("nav");
   const locale = useLocale();
   const [searchOpen, setSearchOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleLogout = async () => {
-    await authApi.logout();
-    logout();
-    router.push(`/${locale}/login`);
+    try {
+      await authApi.logout();
+    } catch {
+      // ignore
+    } finally {
+      logout();
+      setMobileMenuOpen(false);
+      router.push(`/${locale}/login`);
+    }
   };
+
+  const closeMenu = () => setMobileMenuOpen(false);
 
   return (
     <nav className="bg-black text-white sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between h-14">
+          {/* Left - Logo + Categories (Desktop only) */}
           <div className="flex items-center gap-8">
             <Link
               href={`/${locale}`}
@@ -39,33 +52,38 @@ export default function Navbar() {
             >
               VENDORA
             </Link>
-            <Link
-              href={`/${locale}/products?category=women`}
-              className="text-xs font-bold tracking-widest hover:text-gray-300 transition uppercase"
-            >
-              {t("women")}
-            </Link>
-            <Link
-              href={`/${locale}/products?category=men`}
-              className="text-xs font-semibold tracking-widest text-gray-400 hover:text-white transition uppercase"
-            >
-              {t("men")}
-            </Link>
-            <Link
-              href={`/${locale}/products?category=kids`}
-              className="text-xs font-semibold tracking-widest text-gray-400 hover:text-white transition uppercase"
-            >
-              {t("kids")}
-            </Link>
-            <Link
-              href={`/${locale}/products`}
-              className="text-xs font-semibold tracking-widest text-gray-400 hover:text-white transition uppercase"
-            >
-              {t("products")}
-            </Link>
+
+            {/* Desktop Categories */}
+            <div className="hidden md:flex items-center gap-8">
+              <Link
+                href={`/${locale}/products?category=women`}
+                className="text-xs font-bold tracking-widest hover:text-gray-300 transition uppercase"
+              >
+                {t("women")}
+              </Link>
+              <Link
+                href={`/${locale}/products?category=men`}
+                className="text-xs font-semibold tracking-widest text-gray-400 hover:text-white transition uppercase"
+              >
+                {t("men")}
+              </Link>
+              <Link
+                href={`/${locale}/products?category=kids`}
+                className="text-xs font-semibold tracking-widest text-gray-400 hover:text-white transition uppercase"
+              >
+                {t("kids")}
+              </Link>
+              <Link
+                href={`/${locale}/products`}
+                className="text-xs font-semibold tracking-widest text-gray-400 hover:text-white transition uppercase"
+              >
+                {t("products")}
+              </Link>
+            </div>
           </div>
 
-          <div className="flex items-center gap-5">
+          {/* Right - Icons (Desktop) */}
+          <div className="hidden md:flex items-center gap-5">
             <LanguageSwitcher />
 
             <button
@@ -85,6 +103,14 @@ export default function Navbar() {
                     <LayoutDashboard size={20} />
                   </Link>
                 )}
+                {user.role === "VENDOR" && (
+                  <Link
+                    href={`/${locale}/vendor`}
+                    className="hover:text-gray-300 transition"
+                  >
+                    <LayoutDashboard size={20} />
+                  </Link>
+                )}
                 <Link
                   href={`/${locale}/profile`}
                   className="hover:text-gray-300 transition"
@@ -96,6 +122,12 @@ export default function Navbar() {
                   className="hover:text-gray-300 transition"
                 >
                   <Heart size={20} />
+                </Link>
+                <Link
+                  href={`/${locale}/orders`}
+                  className="hover:text-gray-300 transition"
+                >
+                  <Package size={20} />
                 </Link>
                 <Link
                   href={`/${locale}/cart`}
@@ -133,19 +165,197 @@ export default function Navbar() {
               </>
             )}
           </div>
+
+          {/* Right - Mobile Burger Button */}
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="md:hidden text-white"
+          >
+            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
         </div>
 
+        {/* Search Bar (Desktop) */}
         {searchOpen && (
-          <div className="py-3 border-t border-gray-800">
+          <div className="py-3 border-t border-gray-800 hidden md:block">
             <input
               type="text"
               placeholder={t("search")}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  const value = (e.target as HTMLInputElement).value;
+                  router.push(
+                    `/${locale}/products?search=${encodeURIComponent(value)}`,
+                  );
+                  setSearchOpen(false);
+                }
+              }}
               className="w-full bg-gray-900 text-white px-4 py-2 rounded-lg text-sm focus:outline-none focus:ring-1 focus:ring-gray-500"
               autoFocus
             />
           </div>
         )}
       </div>
+
+      {/* Mobile Menu */}
+      {mobileMenuOpen && (
+        <div className="md:hidden border-t border-zinc-800 bg-black">
+          <div className="px-6 py-4 space-y-1">
+            {/* Search */}
+            <input
+              type="text"
+              placeholder={t("search")}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  const value = (e.target as HTMLInputElement).value;
+                  router.push(
+                    `/${locale}/products?search=${encodeURIComponent(value)}`,
+                  );
+                  closeMenu();
+                }
+              }}
+              className="w-full bg-zinc-900 text-white px-4 py-2 rounded-lg text-sm mb-4 focus:outline-none focus:ring-1 focus:ring-gray-500"
+            />
+
+            {/* Language */}
+            <div className="pb-3 mb-3 border-b border-zinc-800">
+              <LanguageSwitcher />
+            </div>
+
+            {/* Categories */}
+            <Link
+              onClick={closeMenu}
+              href={`/${locale}/products?category=women`}
+              className="flex items-center gap-3 py-3 text-sm font-medium text-zinc-300 hover:text-amber-400 transition"
+            >
+              {t("women")}
+            </Link>
+            <Link
+              onClick={closeMenu}
+              href={`/${locale}/products?category=men`}
+              className="flex items-center gap-3 py-3 text-sm font-medium text-zinc-300 hover:text-amber-400 transition"
+            >
+              {t("men")}
+            </Link>
+            <Link
+              onClick={closeMenu}
+              href={`/${locale}/products?category=kids`}
+              className="flex items-center gap-3 py-3 text-sm font-medium text-zinc-300 hover:text-amber-400 transition"
+            >
+              {t("kids")}
+            </Link>
+            <Link
+              onClick={closeMenu}
+              href={`/${locale}/products`}
+              className="flex items-center gap-3 py-3 text-sm font-medium text-zinc-300 hover:text-amber-400 transition"
+            >
+              {t("products")}
+            </Link>
+
+            <div className="border-t border-zinc-800 my-2"></div>
+
+            {user ? (
+              <>
+                {user.role === "ADMIN" && (
+                  <Link
+                    onClick={closeMenu}
+                    href={`/${locale}/admin`}
+                    className="flex items-center gap-3 py-3 text-sm font-medium text-zinc-300 hover:text-amber-400 transition"
+                  >
+                    <LayoutDashboard size={18} />
+                    Admin Dashboard
+                  </Link>
+                )}
+                {user.role === "VENDOR" && (
+                  <Link
+                    onClick={closeMenu}
+                    href={`/${locale}/vendor`}
+                    className="flex items-center gap-3 py-3 text-sm font-medium text-zinc-300 hover:text-amber-400 transition"
+                  >
+                    <LayoutDashboard size={18} />
+                    Vendor Dashboard
+                  </Link>
+                )}
+                <Link
+                  onClick={closeMenu}
+                  href={`/${locale}/profile`}
+                  className="flex items-center gap-3 py-3 text-sm font-medium text-zinc-300 hover:text-amber-400 transition"
+                >
+                  <User size={18} />
+                  Profile
+                </Link>
+                <Link
+                  onClick={closeMenu}
+                  href={`/${locale}/wishlist`}
+                  className="flex items-center gap-3 py-3 text-sm font-medium text-zinc-300 hover:text-amber-400 transition"
+                >
+                  <Heart size={18} />
+                  Wishlist
+                </Link>
+                <Link
+                  onClick={closeMenu}
+                  href={`/${locale}/orders`}
+                  className="flex items-center gap-3 py-3 text-sm font-medium text-zinc-300 hover:text-amber-400 transition"
+                >
+                  <Package size={18} />
+                  Orders
+                </Link>
+                <Link
+                  onClick={closeMenu}
+                  href={`/${locale}/cart`}
+                  className="flex items-center gap-3 py-3 text-sm font-medium text-zinc-300 hover:text-amber-400 transition"
+                >
+                  <ShoppingBag size={18} />
+                  Cart
+                </Link>
+
+                <div className="border-t border-zinc-800 my-2"></div>
+
+                <button
+                  onClick={handleLogout}
+                  className="flex items-center gap-3 py-3 text-sm font-medium text-red-400 hover:text-red-300 transition w-full text-left"
+                >
+                  {t("logout")}
+                </button>
+              </>
+            ) : (
+              <>
+                <Link
+                  onClick={closeMenu}
+                  href={`/${locale}/login`}
+                  className="flex items-center gap-3 py-3 text-sm font-medium text-zinc-300 hover:text-amber-400 transition"
+                >
+                  <User size={18} />
+                  {t("login")}
+                </Link>
+                <Link
+                  onClick={closeMenu}
+                  href={`/${locale}/register`}
+                  className="flex items-center gap-3 py-3 text-sm font-medium text-amber-400"
+                >
+                  {t("register")}
+                </Link>
+                <Link
+                  onClick={closeMenu}
+                  href={`/${locale}/wishlist`}
+                  className="flex items-center gap-3 py-3 text-sm font-medium text-zinc-300 hover:text-amber-400 transition"
+                >
+                  <Heart size={18} />
+                  Wishlist
+                </Link>
+                <Link
+                  onClick={closeMenu}
+                  href={`/${locale}/cart`}
+                  className="flex items-center gap-3 py-3 text-sm font-medium text-zinc-300 hover:text-amber-400 transition"
+                >
+                  <ShoppingBag size={18} />
+                  Cart
+                </Link>
+              </>
+            )}
+          </div>
+        </div>
+      )}
     </nav>
   );
 }

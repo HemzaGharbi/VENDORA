@@ -1,5 +1,6 @@
-import { IsOptional, IsString, IsNumber, Min } from 'class-validator';
+import { IsOptional, IsString, IsNumber, Min, IsEnum } from 'class-validator';
 import { Type } from 'class-transformer';
+import { ProductType } from '@prisma/client';
 
 export class GetProductsQueryDto {
   @IsOptional()
@@ -9,6 +10,10 @@ export class GetProductsQueryDto {
   @IsOptional()
   @IsString()
   categoryId?: string;
+
+  @IsOptional()
+  @IsEnum(ProductType)
+  type?: string;
 
   @IsOptional()
   @Type(() => Number)

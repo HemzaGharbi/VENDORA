@@ -21,8 +21,12 @@
     "minPassword": "8 أحرف على الأقل",
     "invalidPhone": "رقم هاتف غير صحيح",
     "loginError": "بريد إلكتروني أو كلمة مرور غير صحيحة",
-    "registerError": "البريد الإلكتروني مستخدم بالفعل"
+    "registerError": "البريد الإلكتروني مستخدم بالفعل",
+    "USER": "زبون",
+    "VENDOR": "بائع",
+    "AccountType": "نوع الحساب"
   },
+  
   "home": {
     "title": "مرحباً بك في فيندورا",
     "subtitle": "اكتشف منتجات رائعة بأسعار مميزة",
@@ -40,6 +44,137 @@
     "addToCart": "أضف للسلة",
     "noProducts": "لا توجد منتجات",
     "price": "السعر",
-    "pieces": "قطعة متوفرة {count}"
+    "pieces": "قطعة متوفرة {count}",
+    "all": "الكل",
+    "men": "رجال",
+    "women": "نساء",
+    "unisex": "للجميع",
+    "kids": "أطفال",
+    "inStock": "متوفر",
+    "outOfStock": "غير متوفر",
+    "category": "الفئة",
+    "type": "النوع",
+    "description": "الوصف",
+    "reviews": "التقييمات",
+    "noReviews": "لا توجد تقييمات",
+    "backToProducts": "العودة للمنتجات"
+  },
+
+  "cart": {
+    "title": "سلتي",
+    "empty": "سلتك فارغة",
+    "total": "المجموع",
+    "checkout": "إتمام الشراء",
+    "remove": "حذف",
+    "continueShopping": "متابعة التسوق",
+    "quantity": "الكمية"
+  },
+
+  "checkout": {
+    "title": "إتمام الشراء",
+    "selectAddress": "اختر عنوان التوصيل",
+    "noAddresses": "لا توجد عناوين",
+    "addAddress": "إضافة عنوان جديد",
+    "placeOrder": "تأكيد الطلب",
+    "orderSuccess": "تم تأكيد طلبك بنجاح!",
+    "orderError": "فشل في تأكيد الطلب",
+    "street": "الشارع",
+    "city": "المدينة",
+    "country": "الدولة",
+    "phone": "الهاتف",
+    "default": "افتراضي"
+  },
+
+  "orders": {
+    "title": "طلباتي",
+    "noOrders": "لا توجد طلبات",
+    "status": "الحالة",
+    "total": "المجموع",
+    "date": "التاريخ",
+    "cancel": "إلغاء الطلب",
+    "continueShopping": "متابعة التسوق",
+    "PENDING": "قيد الانتظار",
+    "CONFIRMED": "تم التأكيد",
+    "SHIPPED": "تم الشحن",
+    "DELIVERED": "تم التوصيل",
+    "CANCELLED": "ملغي",
+    "orderCancelled": "تم إلغاء الطلب",
+    "errorCancelled": "فشل إلغاء الطلب"
+  },
+
+  "profile": {
+    "title": "ملفي الشخصي",
+    "email": "البريد الإلكتروني",
+    "phone": "رقم الهاتف",
+    "role": "الدور",
+    "edit": "تعديل الملف",
+    "save": "حفظ التغييرات",
+    "cancel": "إلغاء",
+    "changePassword": "تغيير كلمة المرور",
+    "oldPassword": "كلمة المرور القديمة",
+    "newPassword": "كلمة المرور الجديدة",
+    "updateSuccess": "تم التحديث بنجاح",
+    "updateError": "فشل التحديث",
+    "addresses": "عناويني",
+    "addAddress": "إضافة عنوان",
+    "street": "الشارع",
+    "city": "المدينة",
+    "country": "الدولة",
+    "phone2": "الهاتف",
+    "default": "افتراضي",
+    "setDefault": "تعيين كافتراضي",
+    "delete": "حذف",
+    "addressAdded": "تمت إضافة العنوان",
+    "addressRemovedError": "فشل في إزالة العنوان"
+  },
+
+  "admin": {
+    "dashboard": "لوحة التحكم",
+    "products": "المنتجات",
+    "orders": "الطلبات",
+    "users": "المستخدمين",
+    "totalProducts": "إجمالي المنتجات",
+    "totalOrders": "إجمالي الطلبات",
+    "totalUsers": "إجمالي المستخدمين",
+    "addProduct": "إضافة منتج",
+    "editProduct": "تعديل منتج",
+    "deleteProduct": "حذف منتج",
+    "updateStatus": "تحديث الحالة",
+    "confirmDelete": "هل أنت متأكد؟",
+    "title": "العنوان",
+    "price": "السعر",
+    "stock": "المخزون",
+    "category": "الفئة",
+    "type": "النوع",
+    "image": "الصورة",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "delete": "حذف",
+    "edit": "تعديل"
+  },
+
+  "wishlist": {
+    "title": "قائمة الأمنيات",
+    "empty": "قائمة الأمنيات فارغة",
+    "remove": "حذف",
+    "addToCart": "أضف للسلة",
+    "continueShopping": "متابعة التسوق",
+    "RemovedFromWishlist": "تمت الإزالة من قائمة الرغبات",
+    "FailedToRemoveItem": "فشل في إزالة العنصر"
+  },
+
+  "vendor": {
+    "dashboard": "لوحة تحكم البائع",
+    "myProducts": "منتجاتي",
+    "totalRevenue": "إجمالي الأرباح",
+    "totalSold": "المنتجات المباعة",
+    "pendingOrders": "الطلبات المعلقة",
+    "recentSales": "آخر المبيعات",
+    "noSales": "لا توجد مبيعات",
+    "product": "المنتج",
+    "quantity": "الكمية",
+    "price": "السعر",
+    "status": "الحالة",
+    "date": "التاريخ"
   }
 }

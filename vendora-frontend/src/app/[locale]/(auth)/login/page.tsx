@@ -8,6 +8,7 @@ import { useAuthStore } from "@/store/auth.store";
 import { useRouter } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
 import Link from "next/link";
+import { toast } from "sonner";
 
 export default function LoginPage() {
   const t = useTranslations("auth");
@@ -34,11 +35,16 @@ export default function LoginPage() {
   const onSubmit = async (data: LoginForm) => {
     try {
       const res = await authApi.login(data);
-      const me = await authApi.me();
-      if (res && res.access_token) {
-        setAuth(me, res.access_token);
 
-        if (me.role === "ADMIN") {
+      if (res && res.access_token) {
+        localStorage.setItem("auth-token", res.access_token);
+
+        const me = await authApi.me();
+
+        setAuth(me, res.access_token);
+        toast.success("Welcome back!");
+
+        if (me && me.role === "ADMIN") {
           router.push(`/${locale}/admin`);
         } else {
           router.push(`/${locale}`);
@@ -46,6 +52,7 @@ export default function LoginPage() {
         return;
       }
     } catch {
+      toast.error(t("loginError"));
       setError("root", { message: t("loginError") });
     }
   };

@@ -16,13 +16,17 @@
     "login": "Connexion",
     "register": "S'inscrire",
     "noAccount": "Pas de compte?",
-    "haveAccount": "Déjà un compte?",
+    "haveAccount": "Vous avez Déjà un compte?",
     "invalidEmail": "Email invalide",
     "minPassword": "8 caractères minimum",
     "invalidPhone": "Numéro de téléphone invalide",
     "loginError": "Email ou mot de passe invalide",
-    "registerError": "Email déjà utilisé"
+    "registerError": "Email déjà utilisé",
+    "USER": "Client",
+    "VENDOR": "Vendeur",
+    "AccountType": "Type de compte"
   },
+  
   "home": {
     "title": "Bienvenue sur Vendora",
     "subtitle": "Découvrez des produits incroyables à prix réduits",
@@ -39,6 +43,137 @@
     "addToCart": "Ajouter au panier",
     "noProducts": "Aucun produit trouvé",
     "price": "Prix",
-    "pieces": "{count} pieces disponible"
+    "pieces": "{count} pieces disponible",
+    "all": "Tous",
+    "men": "Hommes",
+    "women": "Femmes",
+    "unisex": "Unisexe",
+    "kids": "Enfants",
+    "inStock": "En stock",
+    "outOfStock": "Rupture de stock",
+    "category": "Catégorie",
+    "type": "Type",
+    "description": "Description",
+    "reviews": "Avis",
+    "noReviews": "Aucun avis",
+    "backToProducts": "Retour aux produits"
+  },
+
+  "cart": {
+    "title": "Mon Panier",
+    "empty": "Votre panier est vide",
+    "total": "Total",
+    "checkout": "Commander",
+    "remove": "Supprimer",
+    "continueShopping": "Continuer les achats",
+    "quantity": "Quantité"
+  },
+
+  "checkout": {
+    "title": "Commander",
+    "selectAddress": "Sélectionner l'adresse de livraison",
+    "noAddresses": "Aucune adresse trouvée",
+    "addAddress": "Ajouter une adresse",
+    "placeOrder": "Passer la commande",
+    "orderSuccess": "Commande passée avec succès!",
+    "orderError": "Échec de la commande",
+    "street": "Rue",
+    "city": "Ville",
+    "country": "Pays",
+    "phone": "Téléphone",
+    "default": "Par défaut"
+  },
+
+  "orders": {
+    "title": "Mes Commandes",
+    "noOrders": "Aucune commande",
+    "status": "Statut",
+    "total": "Total",
+    "date": "Date",
+    "cancel": "Annuler",
+    "continueShopping": "Continuer les achats",
+    "PENDING": "En attente",
+    "CONFIRMED": "Confirmée",
+    "SHIPPED": "Expédiée",
+    "DELIVERED": "Livrée",
+    "CANCELLED": "Annulée",
+    "orderCancelled": "Commande annulée",
+    "errorCancelled": "Échec de l'annulation de la commande"
+  },
+
+  "profile": {
+    "title": "Mon Profil",
+    "email": "Email",
+    "phone": "Téléphone",
+    "role": "Rôle",
+    "edit": "Modifier le profil",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "changePassword": "Changer le mot de passe",
+    "oldPassword": "Ancien mot de passe",
+    "newPassword": "Nouveau mot de passe",
+    "updateSuccess": "Mis à jour avec succès",
+    "updateError": "Échec de la mise à jour",
+    "addresses": "Mes adresses",
+    "addAddress": "Ajouter une adresse",
+    "street": "Rue",
+    "city": "Ville",
+    "country": "Pays",
+    "phone2": "Téléphone",
+    "default": "Par défaut",
+    "setDefault": "Définir par défaut",
+    "delete": "Supprimer",
+    "addressAdded": "Adresse ajoutée",
+    "addressRemovedError": "Échec de la suppression de l'adresse"
+  },
+
+  "admin": {
+    "dashboard": "Tableau de bord",
+    "products": "Produits",
+    "orders": "Commandes",
+    "users": "Utilisateurs",
+    "totalProducts": "Total Produits",
+    "totalOrders": "Total Commandes",
+    "totalUsers": "Total Utilisateurs",
+    "addProduct": "Ajouter un produit",
+    "editProduct": "Modifier le produit",
+    "deleteProduct": "Supprimer le produit",
+    "updateStatus": "Mettre à jour le statut",
+    "confirmDelete": "Êtes-vous sûr?",
+    "title": "Titre",
+    "price": "Prix",
+    "stock": "Stock",
+    "category": "Catégorie",
+    "type": "Type",
+    "image": "Image",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier"
+  },
+
+  "wishlist": {
+    "title": "Ma Liste de Souhaits",
+    "empty": "Votre liste est vide",
+    "remove": "Supprimer",
+    "addToCart": "Ajouter au panier",
+    "continueShopping": "Continuer les achats",
+    "RemovedFromWishlist": "Retiré de la liste de souhaits",
+    "FailedToRemoveItem": "Échec de la suppression de l'élément"
+  },
+
+  "vendor": {
+    "dashboard": "Tableau de bord Vendeur",
+    "myProducts": "Mes Produits",
+    "totalRevenue": "Revenu Total",
+    "totalSold": "Produits Vendus",
+    "pendingOrders": "Commandes en attente",
+    "recentSales": "Ventes récentes",
+    "noSales": "Aucune vente",
+    "product": "Produit",
+    "quantity": "Quantité",
+    "price": "Prix",
+    "status": "Statut",
+    "date": "Date"
   }
 }
