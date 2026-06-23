@@ -6,7 +6,10 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   app.enableCors({
-    origin: ['https://vendora-b6ll.onrender.com', 'http://localhost:3001'],
+    origin: [
+      'https://vercel.com/hemzagharbis-projects/vendora/HQRuAmPPAoSYvRJPspLkaWSYPoF8',
+      'http://localhost:3001',
+    ],
     methods: ['GET', 'POST', 'PATCH', 'DELETE', 'PUT'],
     credentials: true,
   });
