@@ -5,6 +5,7 @@ import { Bell } from "lucide-react";
 import { notificationApi, Notification } from "@/lib/notification";
 import { useLocale } from "next-intl";
 import Link from "next/link";
+import { useAuthStore } from "@/store/auth.store";
 
 export default function NotificationBell() {
   const locale = useLocale();
@@ -12,9 +13,12 @@ export default function NotificationBell() {
   const [unreadCount, setUnreadCount] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
   const [loading, setLoading] = useState(false);
+  const { token, hydrated } = useAuthStore();
 
   useEffect(() => {
     const fetchCount = async () => {
+      if (!hydrated || !token) return;
+
       try {
         const data = await notificationApi.getUnreadCount();
         setUnreadCount(data.count);
@@ -22,7 +26,6 @@ export default function NotificationBell() {
         console.error(error);
       }
     };
-
     void fetchCount();
 
     const interval = setInterval(() => {
@@ -30,7 +33,7 @@ export default function NotificationBell() {
     }, 30000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [hydrated, token]);
 
   const handleOpen = async () => {
     setIsOpen(!isOpen);
@@ -94,7 +97,7 @@ export default function NotificationBell() {
             onClick={() => setIsOpen(false)}
           />
 
-          <div className="absolute right-0 mt-2 w-80 bg-zinc-900 border border-zinc-800 rounded-2xl shadow-xl z-50 max-h-96 overflow-hidden flex flex-col">
+          <div className="absolute mt-2 w-80 bg-zinc-900 border border-zinc-800 rounded-2xl shadow-xl z-50 max-h-96 overflow-hidden flex flex-col">
             <div className="flex items-center justify-between p-4 border-b border-zinc-800">
               <h3 className="font-semibold text-white">Notifications</h3>
               {unreadCount > 0 && (

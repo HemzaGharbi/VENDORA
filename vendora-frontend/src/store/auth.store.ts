@@ -11,7 +11,7 @@ interface User {
 interface AuthStore {
   user: User | null;
   token: string | null;
-  hydrated: boolean; // ✅
+  hydrated: boolean;
   setAuth: (user: User, token: string) => void;
   logout: () => void;
 }
