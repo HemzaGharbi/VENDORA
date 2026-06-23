@@ -97,7 +97,14 @@ export default function NotificationBell() {
             onClick={() => setIsOpen(false)}
           />
 
-          <div className="absolute mt-2 w-80 bg-zinc-900 border border-zinc-800 rounded-2xl shadow-xl z-50 max-h-96 overflow-hidden flex flex-col">
+          {/* ✅ Mobile: ثابت بمنتصف الشاشة | Desktop: dropdown عادي بجانب الجرس */}
+          <div
+            className="
+              fixed top-1/5 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] max-w-sm
+              md:absolute md:top-auto md:left-auto md:translate-x-0 md:translate-y-0 md:mt-2 md:w-80 md:max-w-none
+              bg-zinc-900 border border-zinc-800 rounded-2xl shadow-xl z-50 max-h-96 overflow-hidden flex flex-col
+            "
+          >
             <div className="flex items-center justify-between p-4 border-b border-zinc-800">
               <h3 className="font-semibold text-white">Notifications</h3>
               {unreadCount > 0 && (

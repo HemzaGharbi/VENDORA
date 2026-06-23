@@ -5,8 +5,8 @@ export default function HomePage() {
   const t = useTranslations("home");
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <section className="bg-black text-white py-20">
+    <div className="min-h-screen bg-gray-500">
+      <section className="bg-white text-black py-20">
         <div className="max-w-7xl mx-auto px-4 text-center">
           <h1 className="text-5xl font-bold mb-4">{t("title")}</h1>
           <p className="text-xl mb-8 text-gray-300">{t("subtitle")}</p>
