@@ -35,7 +35,7 @@ export default function AdminLayout({
   if (!user || user.role !== "ADMIN") return null;
 
   return (
-    <div className="min-h-screen bg-black text-white flex">
+    <div className="min-h-screen bg-white text-black flex">
       {/* Sidebar */}
       <aside className="w-64 bg-zinc-900 border-r border-zinc-800 p-6 flex flex-col gap-2">
         <h2 className="text-amber-400 font-bold text-lg mb-6">

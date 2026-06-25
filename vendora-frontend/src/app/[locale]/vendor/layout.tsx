@@ -48,10 +48,10 @@ export default function VendorLayout({
   if (!user || (user.role !== "VENDOR" && user.role !== "ADMIN")) return null;
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-white text-black">
       {/* ✅ Top bar للموبايل بس */}
       <div className="md:hidden flex items-center justify-between p-4 border-b border-zinc-800">
-        <button onClick={() => setSidebarOpen(true)} className="text-white">
+        <button onClick={() => setSidebarOpen(true)} className="text-black">
           <Menu size={24} />
         </button>
         <h2 className="text-amber-400 font-bold">{t("dashboard")}</h2>
@@ -62,7 +62,7 @@ export default function VendorLayout({
         {/* ✅ Sidebar - يظهر دايماً في الديسكتوب، ويتحكم فيه في الموبايل */}
         <aside
           className={`
-            fixed md:static top-0 left-0 h-full w-64 bg-zinc-900 border-r border-zinc-800 p-6 flex flex-col gap-2 z-50
+            fixed md:static top-0 left-0 h-full w-64 bg-gray-200 border-r border-zinc-800 p-6 flex flex-col gap-2 z-50
             transition-transform duration-300
             ${sidebarOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}
           `}
@@ -78,7 +78,7 @@ export default function VendorLayout({
           {/* زرار إغلاق (موبايل بس) */}
           <button
             onClick={() => setSidebarOpen(false)}
-            className="md:hidden self-end mb-4 text-zinc-400"
+            className="md:hidden self-end mb-4 text-black"
           >
             <X size={24} />
           </button>

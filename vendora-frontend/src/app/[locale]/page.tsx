@@ -5,14 +5,14 @@ export default function HomePage() {
   const t = useTranslations("home");
 
   return (
-    <div className="min-h-screen bg-gray-500">
+    <div className="min-h-screen bg-white">
       <section className="bg-white text-black py-20">
         <div className="max-w-7xl mx-auto px-4 text-center">
           <h1 className="text-5xl font-bold mb-4">{t("title")}</h1>
-          <p className="text-xl mb-8 text-gray-300">{t("subtitle")}</p>
+          <p className="text-xl mb-8 text-gray-600">{t("subtitle")}</p>
           <Link
             href="/products"
-            className="bg-white text-black px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition"
+            className="bg-green-300 text-black px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition"
           >
             {t("shopNow")}
           </Link>

@@ -32,7 +32,7 @@ export default function ProductDetail({ id }: { id: string }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-black">
+      <div className="min-h-screen flex items-center justify-center bg-white">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-amber-400"></div>
       </div>
     );
@@ -40,14 +40,14 @@ export default function ProductDetail({ id }: { id: string }) {
 
   if (!product) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-black text-white">
+      <div className="min-h-screen flex items-center justify-center bg-white text-black">
         <p>Product not found</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-white text-black">
       <div className="max-w-7xl mx-auto px-4 py-10">
         <Link
           href={`/${locale}/products`}
@@ -130,7 +130,7 @@ export default function ProductDetail({ id }: { id: string }) {
               <div className="flex items-center gap-3">
                 <button
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  className="w-8 h-8 bg-zinc-800 rounded-lg flex items-center justify-center hover:bg-zinc-700 transition"
+                  className="w-8 h-8 bg-green-300 rounded-lg flex items-center justify-center hover:bg-green-700 transition"
                 >
                   -
                 </button>
@@ -141,7 +141,7 @@ export default function ProductDetail({ id }: { id: string }) {
                   onClick={() =>
                     setQuantity((q) => Math.min(product.stock, q + 1))
                   }
-                  className="w-8 h-8 bg-zinc-800 rounded-lg flex items-center justify-center hover:bg-zinc-700 transition"
+                  className="w-8 h-8 bg-green-300 rounded-lg flex items-center justify-center hover:bg-green-700 transition"
                 >
                   +
                 </button>

@@ -56,7 +56,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center text-black bg-black">
+    <div className="min-h-screen flex items-center justify-center text-black bg-white">
       <div className="bg-white p-8 rounded-2xl shadow-md w-full max-w-md">
         <h1 className="text-2xl font-bold text-center mb-6">{t("register")}</h1>
 

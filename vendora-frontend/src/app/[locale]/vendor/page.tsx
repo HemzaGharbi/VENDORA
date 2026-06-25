@@ -87,14 +87,14 @@ export default function VendorDashboardPage() {
         {stats.map((stat) => (
           <div
             key={stat.label}
-            className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6"
+            className="bg-white border border-zinc-800 rounded-2xl p-6"
           >
             <div
               className={`w-12 h-12 ${stat.bg} rounded-xl flex items-center justify-center mb-4`}
             >
               <stat.icon size={24} className={stat.color} />
             </div>
-            <p className="text-zinc-400 text-sm mb-1">{stat.label}</p>
+            <p className="text-black text-sm mb-1">{stat.label}</p>
             <p className={`text-3xl font-bold ${stat.color}`}>{stat.value}</p>
           </div>
         ))}
@@ -104,7 +104,7 @@ export default function VendorDashboardPage() {
       <h2 className="text-xl font-semibold mb-4">{t("recentSales")}</h2>
 
       {data.recentSales.length === 0 ? (
-        <p className="text-zinc-500 text-center py-10 bg-zinc-900 rounded-2xl border border-zinc-800">
+        <p className="text-red-600 text-center py-10 bg-white rounded-2xl border border-zinc-800">
           {t("noSales")}
         </p>
       ) : (

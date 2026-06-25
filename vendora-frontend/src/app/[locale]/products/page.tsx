@@ -65,7 +65,7 @@ export default function ProductsPage() {
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search products..."
-          className="w-full bg-zinc-900 border border-zinc-800 rounded-xl pl-12 pr-4 py-3 text-white focus:outline-none focus:ring-1 focus:ring-amber-400"
+          className="w-full bg-white border border-zinc-800 rounded-xl pl-12 pr-4 py-3 text-black focus:outline-none focus:ring-1 focus:ring-amber-400"
         />
       </div>
 
