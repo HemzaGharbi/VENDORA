@@ -7,7 +7,6 @@ async function bootstrap() {
 
   app.enableCors({
     origin: [
-      'https://vendora-e0zkz2dsw-hemzagharbis-projects.vercel.app',
       'https://vendora-git-main-hemzagharbis-projects.vercel.app',
       'http://localhost:3001',
     ],
