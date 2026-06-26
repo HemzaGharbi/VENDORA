@@ -57,7 +57,8 @@
     "description": "الوصف",
     "reviews": "التقييمات",
     "noReviews": "لا توجد تقييمات",
-    "backToProducts": "العودة للمنتجات"
+    "backToProducts": "العودة للمنتجات",
+    "BuyNow": "اشترِ الآن"
   },
 
   "cart": {

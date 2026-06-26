@@ -56,7 +56,8 @@
     "description": "Description",
     "reviews": "Reviews",
     "noReviews": "No reviews yet",
-    "backToProducts": "Back to Products"
+    "backToProducts": "Back to Products",
+    "BuyNow": "Buy Now"
   },
 
   "cart": {

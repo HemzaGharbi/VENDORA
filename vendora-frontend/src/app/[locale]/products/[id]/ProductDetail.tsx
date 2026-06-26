@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useLocale } from "next-intl";
+import { useEffect, useState, useTransition } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { productsApi, Product } from "@/lib/products";
 import Image from "next/image";
-import { ShoppingBag, ArrowLeft } from "lucide-react";
+import { ShoppingBag, ArrowLeft, CreditCard } from "lucide-react";
 import Link from "next/link";
 import { useCart } from "@/hooks/useCart";
 
@@ -15,6 +15,7 @@ export default function ProductDetail({ id }: { id: string }) {
   const [activeImage, setActiveImage] = useState(0);
   const { addToCart, addingId: adding } = useCart();
   const locale = useLocale();
+  const t = useTranslations("products");
 
   useEffect(() => {
     const fetchProduct = async () => {
@@ -155,6 +156,14 @@ export default function ProductDetail({ id }: { id: string }) {
               <ShoppingBag size={20} />
               {adding !== null ? "..." : "addToCart"}
             </button>
+            <Link
+              className="flex items-center justify-center gap-2 bg-amber-400 text-black py-3 rounded-xl font-semibold hover:bg-amber-300 transition disabled:opacity-50 mt-2"
+              href="/cart"
+            >
+              {" "}
+              <CreditCard size={20} />
+              {t("BuyNow")}
+            </Link>
           </div>
         </div>
       </div>

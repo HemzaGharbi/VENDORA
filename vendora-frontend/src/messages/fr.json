@@ -26,7 +26,7 @@
     "VENDOR": "Vendeur",
     "AccountType": "Type de compte"
   },
-  
+
   "home": {
     "title": "Bienvenue sur Vendora",
     "subtitle": "Découvrez des produits incroyables à prix réduits",
@@ -56,7 +56,8 @@
     "description": "Description",
     "reviews": "Avis",
     "noReviews": "Aucun avis",
-    "backToProducts": "Retour aux produits"
+    "backToProducts": "Retour aux produits",
+    "BuyNow": "Acheter maintenant"
   },
 
   "cart": {
