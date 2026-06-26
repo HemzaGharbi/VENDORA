@@ -7,13 +7,15 @@ async function bootstrap() {
 
   app.enableCors({
     origin: [
-      'https://vendora-git-main-hemzagharbis-projects.vercel.app',
-      'http://localhost:3001',
+      process.env.FRONTEND_URL || 'http://localhost:3001',
+      'https://vendora-sooty.vercel.app',
     ],
     methods: ['GET', 'POST', 'PATCH', 'DELETE', 'PUT'],
     credentials: true,
   });
   app.useGlobalPipes(new ZodValidationPipe());
-  await app.listen(process.env.PORT ?? 3000);
+
+  const port = process.env.PORT || 3001;
+  await app.listen(port);
 }
 bootstrap();
