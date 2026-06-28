@@ -38,13 +38,13 @@ export class CartController {
     return this.service.updateQuantity(user.id, itemId, dto);
   }
 
-  @Delete(':itemId')
-  removeItem(@CurrentUser() user: User, @Param('itemId') itemId: string) {
-    return this.service.removeItem(user.id, itemId);
-  }
-
   @Delete('clear')
   clearCart(@CurrentUser() user: User) {
     return this.service.clearCart(user.id);
+  }
+
+  @Delete(':itemId')
+  removeItem(@CurrentUser() user: User, @Param('itemId') itemId: string) {
+    return this.service.removeItem(user.id, itemId);
   }
 }

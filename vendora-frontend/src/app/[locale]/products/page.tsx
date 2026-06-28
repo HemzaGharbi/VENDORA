@@ -8,6 +8,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ShoppingBag, Search } from "lucide-react";
 import { useSearchParams } from "next/navigation";
+import WishlistButton from "@/components/WishlistButton";
 
 const TYPES: { label: string; value: ProductType | "ALL" }[] = [
   { label: "all", value: "ALL" },
@@ -140,6 +141,7 @@ export default function ProductsPage() {
                   >
                     <ShoppingBag size={18} />
                   </button>
+                  <WishlistButton productId={product.id} />
                 </div>
               </div>
             </div>

@@ -161,7 +161,8 @@
     "addToCart": "Ajouter au panier",
     "continueShopping": "Continuer les achats",
     "RemovedFromWishlist": "Retiré de la liste de souhaits",
-    "FailedToRemoveItem": "Échec de la suppression de l'élément"
+    "FailedToRemoveItem": "Échec de la suppression de l'élément",
+    "AddedToWishlist": "ajouté à la liste de souhaits"
   },
 
   "vendor": {

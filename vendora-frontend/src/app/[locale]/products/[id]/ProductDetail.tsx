@@ -7,6 +7,8 @@ import Image from "next/image";
 import { ShoppingBag, ArrowLeft, CreditCard } from "lucide-react";
 import Link from "next/link";
 import { useCart } from "@/hooks/useCart";
+import WishlistButton from "@/components/WishlistButton";
+import { useRouter } from "next/navigation";
 
 export default function ProductDetail({ id }: { id: string }) {
   const [product, setProduct] = useState<Product | null>(null);
@@ -16,6 +18,7 @@ export default function ProductDetail({ id }: { id: string }) {
   const { addToCart, addingId: adding } = useCart();
   const locale = useLocale();
   const t = useTranslations("products");
+  const router = useRouter();
 
   useEffect(() => {
     const fetchProduct = async () => {
@@ -46,6 +49,19 @@ export default function ProductDetail({ id }: { id: string }) {
       </div>
     );
   }
+  const handleAddToCart = async (redirectToCart: boolean = false) => {
+    if (!product) return;
+
+    try {
+      await addToCart(product.id, quantity);
+
+      if (redirectToCart) {
+        router.push(`/${locale}/cart`);
+      }
+    } catch (error) {
+      console.error("Error adding to cart:", error);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-white text-black">
@@ -103,6 +119,7 @@ export default function ProductDetail({ id }: { id: string }) {
             <span className="text-xs bg-white text-zinc-700 px-3 py-1 rounded-full w-fit">
               {product.type}
             </span>
+
             <h1 className="text-3xl font-bold">{product.title}</h1>
             <div>
               <p className="text-zinc-700 leading-relaxed">
@@ -140,24 +157,25 @@ export default function ProductDetail({ id }: { id: string }) {
                 >
                   +
                 </button>
+                <WishlistButton productId={product.id} />
               </div>
             )}
             <button
-              onClick={() => addToCart(product.id, quantity)}
+              onClick={() => handleAddToCart(false)}
               disabled={adding !== null || product.stock === 0}
               className="flex items-center justify-center gap-2 bg-amber-400 text-black py-3 rounded-xl font-semibold hover:bg-amber-300 transition disabled:opacity-50 mt-2"
             >
               <ShoppingBag size={20} />
               {adding !== null ? "..." : "addToCart"}
             </button>
-            <Link
+
+            <button
+              onClick={() => handleAddToCart(true)}
               className="flex items-center justify-center gap-2 bg-amber-400 text-black py-3 rounded-xl font-semibold hover:bg-amber-300 transition disabled:opacity-50 mt-2"
-              href="/cart"
             >
-              {" "}
               <CreditCard size={20} />
               {t("BuyNow")}
-            </Link>
+            </button>
           </div>
         </div>
       </div>

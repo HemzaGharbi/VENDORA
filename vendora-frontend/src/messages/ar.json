@@ -162,7 +162,8 @@
     "addToCart": "أضف للسلة",
     "continueShopping": "متابعة التسوق",
     "RemovedFromWishlist": "تمت الإزالة من قائمة الرغبات",
-    "FailedToRemoveItem": "فشل في إزالة العنصر"
+    "FailedToRemoveItem": "فشل في إزالة العنصر",
+    "AddedToWishlist": "added to wishlist"
   },
 
   "vendor": {

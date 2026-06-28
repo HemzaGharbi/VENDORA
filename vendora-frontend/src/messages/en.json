@@ -161,7 +161,8 @@
     "addToCart": "Add to Cart",
     "continueShopping": "Continue Shopping",
     "RemovedFromWishlist": "Removed from wishlist",
-    "FailedToRemoveItem": "Failed To Remove Item"
+    "FailedToRemoveItem": "Failed To Remove Item",
+    "AddedToWishlist": "added to wishlist"
   },
 
   "vendor": {
@@ -178,4 +179,5 @@
     "status": "Status",
     "date": "Date"
   }
+
 }

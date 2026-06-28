@@ -67,7 +67,7 @@ export default function WishlistPage() {
   }
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-white text-black">
       <div className="max-w-5xl mx-auto px-4 py-10">
         <h1 className="text-3xl font-bold mb-8 text-amber-400">{t("title")}</h1>
 
