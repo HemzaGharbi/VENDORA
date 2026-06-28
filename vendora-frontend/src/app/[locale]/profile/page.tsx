@@ -137,7 +137,7 @@ export default function ProfilePage() {
   if (!user) return null;
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen text-black bg-white">
       <div className="max-w-3xl mx-auto px-4 py-10 space-y-8">
         <h1 className="text-3xl font-bold text-amber-400">{t("title")}</h1>
 
@@ -154,7 +154,7 @@ export default function ProfilePage() {
         )}
 
         {/* Profile Info */}
-        <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
+        <div className="bg-white border border-zinc-800 rounded-2xl p-6">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 bg-amber-400 rounded-full flex items-center justify-center">
@@ -173,23 +173,23 @@ export default function ProfilePage() {
           {editing ? (
             <div className="space-y-4">
               <div>
-                <label className="block text-sm text-zinc-400 mb-1">
+                <label className="block text-sm text-zinc-700 mb-1">
                   {t("email")}
                 </label>
                 <input
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-amber-400"
+                  className="w-full bg-white border border-zinc-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-amber-400"
                 />
               </div>
               <div>
-                <label className="block text-sm text-zinc-400 mb-1">
+                <label className="block text-sm text-zinc-700 mb-1">
                   {t("phone")}
                 </label>
                 <input
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-amber-400"
+                  className="w-full bg-white border border-zinc-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-amber-400"
                 />
               </div>
               <button
@@ -203,15 +203,15 @@ export default function ProfilePage() {
           ) : (
             <div className="space-y-3">
               <div className="flex justify-between">
-                <span className="text-zinc-400">{t("email")}</span>
+                <span className="text-zinc-700">{t("email")}</span>
                 <span>{user.email}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-zinc-400">{t("phone")}</span>
+                <span className="text-zinc-700">{t("phone")}</span>
                 <span>{user.phone}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-zinc-400">{t("role")}</span>
+                <span className="text-zinc-700">{t("role")}</span>
                 <span className="text-amber-400">{user.role}</span>
               </div>
             </div>
@@ -219,10 +219,10 @@ export default function ProfilePage() {
         </div>
 
         {/* Change Password */}
-        <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
+        <div className="bg-white border border-zinc-800 rounded-2xl p-6">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-zinc-800 rounded-full flex items-center justify-center">
+              <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center">
                 <Lock size={20} className="text-amber-400" />
               </div>
               <h2 className="text-xl font-semibold">{t("changePassword")}</h2>
@@ -238,25 +238,25 @@ export default function ProfilePage() {
           {changingPassword && (
             <div className="space-y-4">
               <div>
-                <label className="block text-sm text-zinc-400 mb-1">
+                <label className="block text-sm text-zinc-700 mb-1">
                   {t("oldPassword")}
                 </label>
                 <input
                   type="password"
                   value={oldPassword}
                   onChange={(e) => setOldPassword(e.target.value)}
-                  className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-amber-400"
+                  className="w-full bg-white border border-zinc-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-amber-400"
                 />
               </div>
               <div>
-                <label className="block text-sm text-zinc-400 mb-1">
+                <label className="block text-sm text-zinc-700 mb-1">
                   {t("newPassword")}
                 </label>
                 <input
                   type="password"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-amber-400"
+                  className="w-full bg-white border border-zinc-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-amber-400"
                 />
               </div>
               <button
@@ -271,10 +271,10 @@ export default function ProfilePage() {
         </div>
 
         {/* Addresses */}
-        <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
+        <div className="bg-white border border-zinc-800 rounded-2xl p-6">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-zinc-800 rounded-full flex items-center justify-center">
+              <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center">
                 <MapPin size={20} className="text-amber-400" />
               </div>
               <h2 className="text-xl font-semibold">{t("addresses")}</h2>
@@ -290,32 +290,32 @@ export default function ProfilePage() {
 
           {/* Add Address Form */}
           {showAddAddress && (
-            <div className="space-y-3 mb-6 p-4 bg-zinc-800 rounded-xl">
+            <div className="space-y-3 mb-6 p-4 bg-white rounded-xl">
               <input
                 value={street}
                 onChange={(e) => setStreet(e.target.value)}
                 placeholder={t("street")}
-                className="w-full bg-zinc-700 border border-zinc-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-amber-400"
+                className="w-full bg-white border border-zinc-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-amber-400"
               />
               <input
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
                 placeholder={t("city")}
-                className="w-full bg-zinc-700 border border-zinc-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-amber-400"
+                className="w-full bg-white border border-zinc-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-amber-400"
               />
               <input
                 value={country}
                 onChange={(e) => setCountry(e.target.value)}
                 placeholder={t("country")}
-                className="w-full bg-zinc-700 border border-zinc-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-amber-400"
+                className="w-full bg-white border border-zinc-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-amber-400"
               />
               <input
                 value={addressPhone}
                 onChange={(e) => setAddressPhone(e.target.value)}
                 placeholder={t("phone2")}
-                className="w-full bg-zinc-700 border border-zinc-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-amber-400"
+                className="w-full bg-white border border-zinc-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-amber-400"
               />
-              <label className="flex items-center gap-2 text-sm text-zinc-400">
+              <label className="flex items-center gap-2 text-sm text-zinc-700">
                 <input
                   type="checkbox"
                   checked={isDefault}
@@ -338,13 +338,13 @@ export default function ProfilePage() {
             {addresses.map((address) => (
               <div
                 key={address.id}
-                className="flex items-center justify-between p-4 bg-zinc-800 rounded-xl"
+                className="flex items-center justify-between p-4 bg-white rounded-xl"
               >
                 <div>
-                  <p className="font-semibold text-zinc-100">
+                  <p className="font-semibold text-zinc-700">
                     {address.street}, {address.city}
                   </p>
-                  <p className="text-zinc-400 text-sm">
+                  <p className="text-zinc-700 text-sm">
                     {address.country} • {address.phone}
                   </p>
                   {address.isDefault && (
@@ -357,7 +357,7 @@ export default function ProfilePage() {
                   {!address.isDefault && (
                     <button
                       onClick={() => handleSetDefault(address.id)}
-                      className="text-zinc-400 hover:text-amber-400 transition"
+                      className="text-zinc-700 hover:text-amber-400 transition"
                       title={t("setDefault")}
                     >
                       <Check size={16} />
@@ -365,7 +365,7 @@ export default function ProfilePage() {
                   )}
                   <button
                     onClick={() => handleDeleteAddress(address.id)}
-                    className="text-zinc-400 hover:text-red-400 transition"
+                    className="text-zinc-700 hover:text-red-400 transition"
                   >
                     <Trash2 size={16} />
                   </button>

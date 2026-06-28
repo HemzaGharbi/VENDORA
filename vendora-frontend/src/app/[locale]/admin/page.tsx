@@ -78,14 +78,16 @@ export default function AdminDashboard() {
         {stats.map((stat) => (
           <div
             key={stat.label}
-            className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6"
+            className="bg-white border-zinc-800 rounded-2xl p-6"
           >
             <div
               className={`w-12 h-12 ${stat.bg} rounded-xl flex items-center justify-center mb-4`}
             >
               <stat.icon size={24} className={stat.color} />
             </div>
-            <p className="text-zinc-400 text-sm mb-1">{stat.label}</p>
+            <p className="text-zinc-700 border-b-2 border-r-2 text-sm mb-1">
+              {stat.label}
+            </p>
             <p className={`text-4xl font-bold ${stat.color}`}>{stat.value}</p>
           </div>
         ))}

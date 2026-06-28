@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { productsApi, Product } from "@/lib/products";
 import Image from "next/image";
@@ -52,15 +52,14 @@ export default function ProductDetail({ id }: { id: string }) {
       <div className="max-w-7xl mx-auto px-4 py-10">
         <Link
           href={`/${locale}/products`}
-          className="flex items-center gap-2 text-zinc-400 hover:text-amber-400 transition mb-8"
+          className="flex items-center gap-2 text-zinc-700 hover:text-amber-400 transition mb-8"
         >
-          <ArrowLeft size={18} />
-          <span>{"Back to Products"}</span>
+          <ArrowLeft size={24} />
         </Link>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           <div>
-            <div className="relative h-96 bg-zinc-900 rounded-2xl overflow-hidden mb-4">
+            <div className="relative h-96 bg-white rounded-2xl overflow-hidden mb-4">
               {product.images[activeImage] ? (
                 <Image
                   src={product.images[activeImage]}
@@ -70,7 +69,7 @@ export default function ProductDetail({ id }: { id: string }) {
                   className="object-cover"
                 />
               ) : (
-                <div className="flex items-center justify-center h-full text-zinc-500">
+                <div className="flex items-center justify-center h-full text-zinc-700">
                   No Image
                 </div>
               )}
@@ -101,16 +100,18 @@ export default function ProductDetail({ id }: { id: string }) {
           </div>
 
           <div className="flex flex-col gap-4">
-            <span className="text-xs bg-zinc-800 text-zinc-300 px-3 py-1 rounded-full w-fit">
+            <span className="text-xs bg-white text-zinc-700 px-3 py-1 rounded-full w-fit">
               {product.type}
             </span>
             <h1 className="text-3xl font-bold">{product.title}</h1>
-            <p className="text-zinc-400 text-sm">
-              {"category"}
-              <span className="text-white">{product.category?.name}</span>
-            </p>
+            <div>
+              <p className="text-zinc-700 leading-relaxed">
+                {product.description}
+              </p>
+            </div>
+
             <p className="text-4xl font-bold text-amber-400">
-              ${product.price}
+              {product.price} DZ
             </p>
             <p
               className={`text-sm font-semibold ${product.stock > 0 ? "text-green-400" : "text-red-400"}`}
@@ -119,14 +120,7 @@ export default function ProductDetail({ id }: { id: string }) {
                 ? `✓ ${"in Stock"} (${product.stock})`
                 : `✗ ${"Out Of Stock"}`}
             </p>
-            <div>
-              <h3 className="font-semibold mb-2 text-zinc-300">
-                {"description"}
-              </h3>
-              <p className="text-zinc-400 leading-relaxed">
-                {product.description}
-              </p>
-            </div>
+
             {product.stock > 0 && (
               <div className="flex items-center gap-3">
                 <button

@@ -62,19 +62,19 @@ export default function AdminOrdersPage() {
   };
 
   const getStatusColor = (status: string) => {
-    switch (status) {
+        switch (status) {
       case "PENDING":
-        return "text-yellow-400 bg-yellow-400/10";
+        return "text-yellow-400 bg-yellow-500/10";
       case "CONFIRMED":
-        return "text-blue-400 bg-blue-400/10";
+        return "text-black bg-blue-500";
       case "SHIPPED":
-        return "text-purple-400 bg-purple-400/10";
+        return "text-black bg-green-300";
       case "DELIVERED":
-        return "text-green-400 bg-green-400/10";
+        return "text-black bg-green-400";
       case "CANCELLED":
-        return "text-red-400 bg-red-400/10";
+        return "text-black bg-red-400";
       default:
-        return "text-zinc-400 bg-zinc-400/10";
+        return "text-zinc-700 bg-white";
     }
   };
 
@@ -92,18 +92,14 @@ export default function AdminOrdersPage() {
 
       <div className="space-y-4">
         {orders.map((order) => (
-          <div
-            key={order.id}
-            className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6"
-          >
-            {/* Order Header */}
+          <div key={order.id} className="bg-white border-2 rounded-2xl p-6">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <p className="text-zinc-400 text-xs mb-1">
+                <p className="text-black text-2xl mb-1">
                   {new Date(order.createdAt).toLocaleDateString()}
                 </p>
                 <p className="text-zinc-500 text-xs">#{order.id.slice(0, 8)}</p>
-                <p className="text-zinc-300 text-sm mt-1">
+                <p className="text-zinc-800 text-sm mt-1">
                   {order.user?.email}
                 </p>
               </div>
@@ -122,7 +118,7 @@ export default function AdminOrdersPage() {
             {/* Order Items */}
             <div className="space-y-1 mb-4">
               {order.items.map((item) => (
-                <p key={item.id} className="text-zinc-400 text-sm">
+                <p key={item.id} className="text-zinc-800 text-sm">
                   {item.product.title} × {item.quantity} — ${item.price}
                 </p>
               ))}
@@ -131,25 +127,27 @@ export default function AdminOrdersPage() {
             {/* Update Status */}
             {order.status !== "CANCELLED" && order.status !== "DELIVERED" && (
               <div className="flex items-center gap-2">
-                <span className="text-zinc-400 text-sm">
+                <span className="text-zinc-800 text-sm">
                   {t("updateStatus")}:
                 </span>
-                {["CONFIRMED", "SHIPPED", "DELIVERED"].map((status) => (
-                  <button
-                    key={status}
-                    onClick={() => handleUpdateStatus(order.id, status)}
-                    disabled={
-                      updatingId === order.id || order.status === status
-                    }
-                    className={`text-xs px-3 py-1 rounded-full transition disabled:opacity-50 ${
-                      order.status === status
-                        ? getStatusColor(status)
-                        : "bg-zinc-800 text-zinc-400 hover:text-white"
-                    }`}
-                  >
-                    {status}
-                  </button>
-                ))}
+                {["CONFIRMED", "SHIPPED", "DELIVERED", "CANCELLED"].map(
+                  (status) => (
+                    <button
+                      key={status}
+                      onClick={() => handleUpdateStatus(order.id, status)}
+                      disabled={
+                        updatingId === order.id || order.status === status
+                      }
+                      className={`text-xs px-3 py-1 rounded-full transition disabled:opacity-50 ${
+                        order.status === status
+                          ? getStatusColor(status)
+                          : "bg-zinc-800 text-white hover:text-green-300"
+                      }`}
+                    >
+                      {status}
+                    </button>
+                  ),
+                )}
               </div>
             )}
           </div>

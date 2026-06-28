@@ -41,7 +41,7 @@ export default function Navbar() {
   const closeMenu = () => setMobileMenuOpen(false);
 
   return (
-    <nav className="bg-black text-white sticky top-0 z-50">
+    <nav className="bg-white text-black border-b border-gray-200 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between h-14">
           {/* Left - Logo + Categories (Desktop only) */}
@@ -57,25 +57,25 @@ export default function Navbar() {
             <div className="hidden md:flex items-center gap-8">
               <Link
                 href={`/${locale}/products?category=women`}
-                className="text-xs font-bold tracking-widest hover:text-gray-300 transition uppercase"
+                className="text-xs font-bold tracking-widest hover:text-gray-600 transition uppercase"
               >
                 {t("women")}
               </Link>
               <Link
                 href={`/${locale}/products?category=men`}
-                className="text-xs font-semibold tracking-widest text-gray-400 hover:text-white transition uppercase"
+                className="text-xs font-semibold tracking-widest text-gray-500 hover:text-black transition uppercase"
               >
                 {t("men")}
               </Link>
               <Link
                 href={`/${locale}/products?category=kids`}
-                className="text-xs font-semibold tracking-widest text-gray-400 hover:text-white transition uppercase"
+                className="text-xs font-semibold tracking-widest text-gray-500 hover:text-black transition uppercase"
               >
                 {t("kids")}
               </Link>
               <Link
                 href={`/${locale}/products`}
-                className="text-xs font-semibold tracking-widest text-gray-400 hover:text-white transition uppercase"
+                className="text-xs font-semibold tracking-widest text-gray-500 hover:text-black transition uppercase"
               >
                 {t("products")}
               </Link>
@@ -88,7 +88,7 @@ export default function Navbar() {
 
             <button
               onClick={() => setSearchOpen(!searchOpen)}
-              className="text-white hover:text-gray-300 transition"
+              className="text-black hover:text-gray-600 transition"
             >
               <Search size={20} />
             </button>
@@ -98,7 +98,7 @@ export default function Navbar() {
                 {user.role === "ADMIN" && (
                   <Link
                     href={`/${locale}/admin`}
-                    className="hover:text-gray-300 transition"
+                    className="hover:text-gray-600 transition"
                   >
                     <LayoutDashboard size={20} />
                   </Link>
@@ -106,38 +106,38 @@ export default function Navbar() {
                 {user.role === "VENDOR" && (
                   <Link
                     href={`/${locale}/vendor`}
-                    className="hover:text-gray-300 transition"
+                    className="hover:text-gray-600 transition"
                   >
                     <LayoutDashboard size={20} />
                   </Link>
                 )}
                 <Link
                   href={`/${locale}/profile`}
-                  className="hover:text-gray-300 transition"
+                  className="hover:text-gray-600 transition"
                 >
                   <User size={20} />
                 </Link>
                 <Link
                   href={`/${locale}/wishlist`}
-                  className="hover:text-gray-300 transition"
+                  className="hover:text-gray-600 transition"
                 >
                   <Heart size={20} />
                 </Link>
                 <Link
                   href={`/${locale}/orders`}
-                  className="hover:text-gray-300 transition"
+                  className="hover:text-gray-600 transition"
                 >
                   <Package size={20} />
                 </Link>
                 <Link
                   href={`/${locale}/cart`}
-                  className="hover:text-gray-300 transition"
+                  className="hover:text-gray-600 transition"
                 >
                   <ShoppingBag size={20} />
                 </Link>
                 <button
                   onClick={handleLogout}
-                  className="text-xs tracking-widest text-gray-400 hover:text-white transition uppercase"
+                  className="text-xs tracking-widest text-gray-500 hover:text-black transition uppercase"
                 >
                   {t("logout")}
                 </button>
@@ -146,19 +146,19 @@ export default function Navbar() {
               <>
                 <Link
                   href={`/${locale}/login`}
-                  className="hover:text-gray-300 transition"
+                  className="hover:text-gray-600 transition"
                 >
                   <User size={20} />
                 </Link>
                 <Link
                   href={`/${locale}/wishlist`}
-                  className="hover:text-gray-300 transition"
+                  className="hover:text-gray-600 transition"
                 >
                   <Heart size={20} />
                 </Link>
                 <Link
                   href={`/${locale}/cart`}
-                  className="hover:text-gray-300 transition"
+                  className="hover:text-gray-600 transition"
                 >
                   <ShoppingBag size={20} />
                 </Link>
@@ -169,7 +169,7 @@ export default function Navbar() {
           {/* Right - Mobile Burger Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden text-white"
+            className="md:hidden text-black"
           >
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -177,7 +177,7 @@ export default function Navbar() {
 
         {/* Search Bar (Desktop) */}
         {searchOpen && (
-          <div className="py-3 border-t border-gray-800 hidden md:block">
+          <div className="py-3 border-t border-gray-200 hidden md:block">
             <input
               type="text"
               placeholder={t("search")}
@@ -190,7 +190,7 @@ export default function Navbar() {
                   setSearchOpen(false);
                 }
               }}
-              className="w-full bg-gray-900 text-white px-4 py-2 rounded-lg text-sm focus:outline-none focus:ring-1 focus:ring-gray-500"
+              className="w-full bg-gray-100 text-black px-4 py-2 rounded-lg text-sm focus:outline-none focus:ring-1 focus:ring-gray-400"
               autoFocus
             />
           </div>
@@ -199,7 +199,7 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-zinc-800 bg-black">
+        <div className="md:hidden border-t border-gray-200 bg-white">
           <div className="px-6 py-4 space-y-1">
             {/* Search */}
             <input
@@ -214,11 +214,11 @@ export default function Navbar() {
                   closeMenu();
                 }
               }}
-              className="w-full bg-zinc-900 text-white px-4 py-2 rounded-lg text-sm mb-4 focus:outline-none focus:ring-1 focus:ring-gray-500"
+              className="w-full bg-gray-100 text-black px-4 py-2 rounded-lg text-sm mb-4 focus:outline-none focus:ring-1 focus:ring-gray-400"
             />
 
             {/* Language */}
-            <div className="pb-3 mb-3 border-b border-zinc-800">
+            <div className="pb-3 mb-3 border-b border-gray-200">
               <LanguageSwitcher />
             </div>
 
@@ -226,33 +226,33 @@ export default function Navbar() {
             <Link
               onClick={closeMenu}
               href={`/${locale}/products?category=women`}
-              className="flex items-center gap-3 py-3 text-sm font-medium text-zinc-300 hover:text-amber-400 transition"
+              className="flex items-center gap-3 py-3 text-sm font-medium text-gray-700 hover:text-amber-600 transition"
             >
               {t("women")}
             </Link>
             <Link
               onClick={closeMenu}
               href={`/${locale}/products?category=men`}
-              className="flex items-center gap-3 py-3 text-sm font-medium text-zinc-300 hover:text-amber-400 transition"
+              className="flex items-center gap-3 py-3 text-sm font-medium text-gray-700 hover:text-amber-600 transition"
             >
               {t("men")}
             </Link>
             <Link
               onClick={closeMenu}
               href={`/${locale}/products?category=kids`}
-              className="flex items-center gap-3 py-3 text-sm font-medium text-zinc-300 hover:text-amber-400 transition"
+              className="flex items-center gap-3 py-3 text-sm font-medium text-gray-700 hover:text-amber-600 transition"
             >
               {t("kids")}
             </Link>
             <Link
               onClick={closeMenu}
               href={`/${locale}/products`}
-              className="flex items-center gap-3 py-3 text-sm font-medium text-zinc-300 hover:text-amber-400 transition"
+              className="flex items-center gap-3 py-3 text-sm font-medium text-gray-700 hover:text-amber-600 transition"
             >
               {t("products")}
             </Link>
 
-            <div className="border-t border-zinc-800 my-2"></div>
+            <div className="border-t border-gray-200 my-2"></div>
 
             {user ? (
               <>
@@ -260,7 +260,7 @@ export default function Navbar() {
                   <Link
                     onClick={closeMenu}
                     href={`/${locale}/admin`}
-                    className="flex items-center gap-3 py-3 text-sm font-medium text-zinc-300 hover:text-amber-400 transition"
+                    className="flex items-center gap-3 py-3 text-sm font-medium text-gray-700 hover:text-amber-600 transition"
                   >
                     <LayoutDashboard size={18} />
                     Admin Dashboard
@@ -270,7 +270,7 @@ export default function Navbar() {
                   <Link
                     onClick={closeMenu}
                     href={`/${locale}/vendor`}
-                    className="flex items-center gap-3 py-3 text-sm font-medium text-zinc-300 hover:text-amber-400 transition"
+                    className="flex items-center gap-3 py-3 text-sm font-medium text-gray-700 hover:text-amber-600 transition"
                   >
                     <LayoutDashboard size={18} />
                     Vendor Dashboard
@@ -279,7 +279,7 @@ export default function Navbar() {
                 <Link
                   onClick={closeMenu}
                   href={`/${locale}/profile`}
-                  className="flex items-center gap-3 py-3 text-sm font-medium text-zinc-300 hover:text-amber-400 transition"
+                  className="flex items-center gap-3 py-3 text-sm font-medium text-gray-700 hover:text-amber-600 transition"
                 >
                   <User size={18} />
                   Profile
@@ -287,7 +287,7 @@ export default function Navbar() {
                 <Link
                   onClick={closeMenu}
                   href={`/${locale}/wishlist`}
-                  className="flex items-center gap-3 py-3 text-sm font-medium text-zinc-300 hover:text-amber-400 transition"
+                  className="flex items-center gap-3 py-3 text-sm font-medium text-gray-700 hover:text-amber-600 transition"
                 >
                   <Heart size={18} />
                   Wishlist
@@ -295,7 +295,7 @@ export default function Navbar() {
                 <Link
                   onClick={closeMenu}
                   href={`/${locale}/orders`}
-                  className="flex items-center gap-3 py-3 text-sm font-medium text-zinc-300 hover:text-amber-400 transition"
+                  className="flex items-center gap-3 py-3 text-sm font-medium text-gray-700 hover:text-amber-600 transition"
                 >
                   <Package size={18} />
                   Orders
@@ -303,17 +303,17 @@ export default function Navbar() {
                 <Link
                   onClick={closeMenu}
                   href={`/${locale}/cart`}
-                  className="flex items-center gap-3 py-3 text-sm font-medium text-zinc-300 hover:text-amber-400 transition"
+                  className="flex items-center gap-3 py-3 text-sm font-medium text-gray-700 hover:text-amber-600 transition"
                 >
                   <ShoppingBag size={18} />
                   Cart
                 </Link>
 
-                <div className="border-t border-zinc-800 my-2"></div>
+                <div className="border-t border-gray-200 my-2"></div>
 
                 <button
                   onClick={handleLogout}
-                  className="flex items-center gap-3 py-3 text-sm font-medium text-red-400 hover:text-red-300 transition w-full text-left"
+                  className="flex items-center gap-3 py-3 text-sm font-medium text-red-500 hover:text-red-600 transition w-full text-left"
                 >
                   {t("logout")}
                 </button>
@@ -323,7 +323,7 @@ export default function Navbar() {
                 <Link
                   onClick={closeMenu}
                   href={`/${locale}/login`}
-                  className="flex items-center gap-3 py-3 text-sm font-medium text-zinc-300 hover:text-amber-400 transition"
+                  className="flex items-center gap-3 py-3 text-sm font-medium text-gray-700 hover:text-amber-600 transition"
                 >
                   <User size={18} />
                   {t("login")}
@@ -331,14 +331,14 @@ export default function Navbar() {
                 <Link
                   onClick={closeMenu}
                   href={`/${locale}/register`}
-                  className="flex items-center gap-3 py-3 text-sm font-medium text-amber-400"
+                  className="flex items-center gap-3 py-3 text-sm font-medium text-amber-600"
                 >
                   {t("register")}
                 </Link>
                 <Link
                   onClick={closeMenu}
                   href={`/${locale}/wishlist`}
-                  className="flex items-center gap-3 py-3 text-sm font-medium text-zinc-300 hover:text-amber-400 transition"
+                  className="flex items-center gap-3 py-3 text-sm font-medium text-gray-700 hover:text-amber-600 transition"
                 >
                   <Heart size={18} />
                   Wishlist
@@ -346,7 +346,7 @@ export default function Navbar() {
                 <Link
                   onClick={closeMenu}
                   href={`/${locale}/cart`}
-                  className="flex items-center gap-3 py-3 text-sm font-medium text-zinc-300 hover:text-amber-400 transition"
+                  className="flex items-center gap-3 py-3 text-sm font-medium text-gray-700 hover:text-amber-600 transition"
                 >
                   <ShoppingBag size={18} />
                   Cart

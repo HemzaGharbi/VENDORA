@@ -37,7 +37,7 @@ export default function AdminLayout({
   return (
     <div className="min-h-screen bg-white text-black flex">
       {/* Sidebar */}
-      <aside className="w-64 bg-zinc-900 border-r border-zinc-800 p-6 flex flex-col gap-2">
+      <aside className="w-64 bg-white border-r border-zinc-800 p-6 flex flex-col gap-2">
         <h2 className="text-amber-400 font-bold text-lg mb-6">
           {t("dashboard")}
         </h2>
@@ -48,7 +48,7 @@ export default function AdminLayout({
             className={`flex items-center gap-3 px-4 py-3 rounded-xl transition text-sm font-medium ${
               pathname === link.href
                 ? "bg-amber-400 text-black"
-                : "text-zinc-400 hover:text-white hover:bg-zinc-800"
+                : "text-zinc-700 hover:text-white hover:bg-zinc-800"
             }`}
           >
             <link.icon size={18} />

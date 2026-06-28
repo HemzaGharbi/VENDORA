@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react"; // دمج الـ imports
+import { useEffect, useState, useCallback } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { cartApi } from "@/lib/cart";
 import { useAuthStore } from "@/store/auth.store";
@@ -36,7 +36,6 @@ export default function CartPage() {
   const [cart, setCart] = useState<Cart | null>(null);
   const [loading, setLoading] = useState(true);
   const [removingId, setRemovingId] = useState<string | null>(null);
-  // 1. إضافة State لتتبع العنصر الذي يتم تحديث كميته حالياً
   const [updatingId, setUpdatingId] = useState<string | null>(null);
 
   const fetchCart = useCallback(async () => {
@@ -92,18 +91,17 @@ export default function CartPage() {
   };
 
   const handleUpdateQuantity = async (itemId: string, quantity: number) => {
-    // منع إرسال الطلب إذا كان هناك طلب تحديث جاري لنفس العنصر
     if (updatingId === itemId) return;
 
     try {
-      setUpdatingId(itemId); // تفعيل الـ Loading للعنصر
+      setUpdatingId(itemId);
       await cartApi.updateQuantity(itemId, quantity);
       await fetchCart();
       toast.success("Quantity updated");
     } catch {
       toast.error("Failed to update quantity");
     } finally {
-      setUpdatingId(null); // إيقاف الـ Loading
+      setUpdatingId(null);
     }
   };
 
@@ -126,14 +124,14 @@ export default function CartPage() {
   }
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen text-black bg-white">
       <div className="max-w-5xl mx-auto px-4 py-10">
         <h1 className="text-3xl font-bold mb-8 text-amber-400">{t("title")}</h1>
 
         {!cart || cart.items.length === 0 ? (
           <div className="text-center py-20">
-            <ShoppingBag size={60} className="mx-auto text-zinc-600 mb-4" />
-            <p className="text-zinc-400 text-lg mb-6">{t("empty")}</p>
+            <ShoppingBag size={60} className="mx-auto text-zinc-700 mb-4" />
+            <p className="text-zinc-700 text-lg mb-6">{t("empty")}</p>
             <Link
               href={`/${locale}/products`}
               className="bg-amber-400 text-black px-6 py-3 rounded-xl font-semibold hover:bg-amber-300 transition"
@@ -148,10 +146,10 @@ export default function CartPage() {
               {cart.items.map((item) => (
                 <div
                   key={item.id}
-                  className="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 flex gap-4"
+                  className="bg-white border border-zinc-800 rounded-2xl p-4 flex gap-4"
                 >
                   {/* Image */}
-                  <div className="relative w-24 h-24 bg-zinc-800 rounded-xl overflow-hidden">
+                  <div className="relative w-24 h-24 bg-white rounded-xl overflow-hidden">
                     {item.product.images[0] ? (
                       <Image
                         src={item.product.images[0]}
@@ -161,7 +159,7 @@ export default function CartPage() {
                         className="object-cover"
                       />
                     ) : (
-                      <div className="flex items-center justify-center h-full text-zinc-500 text-xs">
+                      <div className="flex items-center justify-center h-full text-zinc-700 text-xs">
                         No Image
                       </div>
                     )}
@@ -169,7 +167,7 @@ export default function CartPage() {
 
                   {/* Info */}
                   <div className="flex-1">
-                    <h3 className="font-semibold text-zinc-100">
+                    <h3 className="font-semibold text-zinc-700">
                       {item.product.title}
                     </h3>
                     <p className="text-amber-400 font-bold mt-1">
@@ -184,7 +182,7 @@ export default function CartPage() {
                         }
                         // 2. تعطيل الزر أثناء التحديث أو لو الكمية 1
                         disabled={item.quantity <= 1 || updatingId === item.id}
-                        className="w-7 h-7 bg-zinc-800 rounded-lg flex items-center justify-center hover:bg-zinc-700 transition disabled:opacity-50"
+                        className="w-7 h-7 bg-green-400 rounded-lg flex items-center justify-center hover:bg-green-700 transition disabled:opacity-50"
                       >
                         -
                       </button>
@@ -198,7 +196,7 @@ export default function CartPage() {
                         }
                         // 3. تعطيل زر الزيادة أيضاً أثناء التحديث
                         disabled={updatingId === item.id}
-                        className="w-7 h-7 bg-zinc-800 rounded-lg flex items-center justify-center hover:bg-zinc-700 transition disabled:opacity-50"
+                        className="w-7 h-7 bg-green-300 rounded-lg flex items-center justify-center hover:bg-green-500 transition disabled:opacity-50"
                       >
                         +
                       </button>
@@ -209,7 +207,7 @@ export default function CartPage() {
                   <button
                     onClick={() => handleRemove(item.id)}
                     disabled={removingId === item.id || updatingId === item.id}
-                    className="text-zinc-500 hover:text-red-400 transition disabled:opacity-50"
+                    className="text-zinc-700 hover:text-red-400 transition disabled:opacity-50"
                   >
                     <Trash2 size={18} />
                   </button>
@@ -226,10 +224,10 @@ export default function CartPage() {
             </div>
 
             {/* Summary */}
-            <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 h-fit">
+            <div className="bg-white border border-zinc-800 rounded-2xl p-6 h-fit">
               <h2 className="text-xl font-bold mb-4">{t("total")}</h2>
               <div className="flex justify-between mb-6">
-                <span className="text-zinc-400">Total</span>
+                <span className="text-zinc-700">Total</span>
                 <span className="text-amber-400 font-bold text-xl">
                   ${cart.totalPrice.toFixed(2)}
                 </span>
@@ -242,7 +240,7 @@ export default function CartPage() {
               </button>
               <Link
                 href={`/${locale}/products`}
-                className="block text-center text-zinc-400 hover:text-white text-sm mt-4 transition"
+                className="block text-center text-zinc-700 hover:text-black text-sm mt-4 transition"
               >
                 {t("continueShopping")}
               </Link>

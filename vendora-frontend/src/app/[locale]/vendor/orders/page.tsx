@@ -64,17 +64,17 @@ export default function VendorOrdersPage() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case "PENDING":
-        return "text-yellow-400 bg-yellow-400/10";
+        return "text-yellow-400 bg-yellow-500/10";
       case "CONFIRMED":
-        return "text-blue-400 bg-blue-400/10";
+        return "text-black bg-blue-500";
       case "SHIPPED":
-        return "text-purple-400 bg-purple-400/10";
+        return "text-black bg-green-300";
       case "DELIVERED":
-        return "text-green-400 bg-green-400/10";
+        return "text-black bg-green-400";
       case "CANCELLED":
-        return "text-red-400 bg-red-400/10";
+        return "text-black bg-red-400";
       default:
-        return "text-zinc-400 bg-zinc-400/10";
+        return "text-zinc-700 bg-white";
     }
   };
 
@@ -98,7 +98,7 @@ export default function VendorOrdersPage() {
       <h1 className="text-3xl font-bold text-amber-400 mb-8">Orders</h1>
 
       {orders.length === 0 ? (
-        <p className="text-zinc-500 text-center py-10 bg-zinc-900 rounded-2xl border border-zinc-800">
+        <p className="text-zinc-700 text-center py-10 bg-white rounded-2xl border border-zinc-800">
           No orders yet
         </p>
       ) : (
@@ -106,18 +106,18 @@ export default function VendorOrdersPage() {
           {orders.map((order) => (
             <div
               key={order.id}
-              className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6"
+              className="bg-white border border-zinc-800 rounded-2xl p-6"
             >
               {/* Order Header */}
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <p className="text-zinc-400 text-xs mb-1">
+                  <p className="text-zinc-700 text-xs mb-1">
                     {new Date(order.createdAt).toLocaleDateString()}
                   </p>
-                  <p className="text-zinc-500 text-xs">
+                  <p className="text-zinc-700 text-xs">
                     #{order.id.slice(0, 8)}
                   </p>
-                  <p className="text-zinc-300 text-sm mt-1">
+                  <p className="text-zinc-900 text-sm mt-1 font-black">
                     Customer: {order.user?.email} • {order.user?.phone}
                   </p>
                 </div>
@@ -137,7 +137,7 @@ export default function VendorOrdersPage() {
               <div className="space-y-3 mb-4">
                 {order.items.map((item) => (
                   <div key={item.id} className="flex items-center gap-3">
-                    <div className="relative w-12 h-12 bg-zinc-800 rounded-lg overflow-hidden">
+                    <div className="relative w-12 h-12 bg-white rounded-lg overflow-hidden">
                       {item.product.images[0] ? (
                         <Image
                           src={item.product.images[0]}
@@ -147,16 +147,16 @@ export default function VendorOrdersPage() {
                           className="object-cover"
                         />
                       ) : (
-                        <div className="flex items-center justify-center h-full text-zinc-600 text-xs">
+                        <div className="flex items-center justify-center h-full text-zinc-700 text-xs">
                           N/A
                         </div>
                       )}
                     </div>
                     <div className="flex-1">
-                      <p className="text-sm text-zinc-100">
+                      <p className="text-sm text-zinc-700">
                         {item.product.title}
                       </p>
-                      <p className="text-xs text-zinc-400">
+                      <p className="text-xs text-zinc-700">
                         x{item.quantity} • ${item.price}
                       </p>
                     </div>
@@ -167,7 +167,7 @@ export default function VendorOrdersPage() {
               {/* Update Status */}
               {order.status !== "CANCELLED" && order.status !== "DELIVERED" && (
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-zinc-400 text-sm">Update status:</span>
+                  <span className="text-zinc-700 text-sm">Update status:</span>
                   {["CONFIRMED", "SHIPPED", "DELIVERED"].map((status) => (
                     <button
                       key={status}
@@ -178,7 +178,7 @@ export default function VendorOrdersPage() {
                       className={`text-xs px-3 py-1 rounded-full transition disabled:opacity-50 ${
                         order.status === status
                           ? getStatusColor(status)
-                          : "bg-zinc-800 text-zinc-400 hover:text-white"
+                          : "bg-amber-200 text-zinc-700 hover:text-green-700"
                       }`}
                     >
                       {status}

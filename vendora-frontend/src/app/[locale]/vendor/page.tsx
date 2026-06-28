@@ -28,17 +28,17 @@ export default function VendorDashboardPage() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case "PENDING":
-        return "text-yellow-400 bg-yellow-400/10";
+        return "text-yellow-400 bg-yellow-500/10";
       case "CONFIRMED":
-        return "text-blue-400 bg-blue-400/10";
+        return "text-black bg-blue-500";
       case "SHIPPED":
-        return "text-purple-400 bg-purple-400/10";
+        return "text-black bg-green-300";
       case "DELIVERED":
-        return "text-green-400 bg-green-400/10";
+        return "text-black bg-green-400";
       case "CANCELLED":
-        return "text-red-400 bg-red-400/10";
+        return "text-black bg-red-400";
       default:
-        return "text-zinc-400 bg-zinc-400/10";
+        return "text-zinc-700 bg-white";
     }
   };
 
@@ -55,7 +55,7 @@ export default function VendorDashboardPage() {
   const stats = [
     {
       label: t("totalRevenue"),
-      value: `$${data.metrics.totalRevenue.toFixed(2)}`,
+      value: `${data.metrics.totalRevenue.toFixed(2)} DZ`,
       icon: DollarSign,
       color: "text-amber-400",
       bg: "bg-amber-400/10",
@@ -108,23 +108,23 @@ export default function VendorDashboardPage() {
           {t("noSales")}
         </p>
       ) : (
-        <div className="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden">
+        <div className="bg-white border border-zinc-800 rounded-2xl overflow-hidden">
           <table className="w-full">
             <thead>
               <tr className="border-b border-zinc-800">
-                <th className="text-left p-4 text-zinc-400 text-sm">
+                <th className="text-left p-4 text-blue-600 text-sm">
                   {t("product")}
                 </th>
-                <th className="text-left p-4 text-zinc-400 text-sm">
+                <th className="text-left p-4 text-blue-600 text-sm">
                   {t("quantity")}
                 </th>
-                <th className="text-left p-4 text-zinc-400 text-sm">
+                <th className="text-left p-4 text-blue-600 text-sm">
                   {t("price")}
                 </th>
-                <th className="text-left p-4 text-zinc-400 text-sm">
+                <th className="text-left p-4 text-blue-600 text-sm">
                   {t("status")}
                 </th>
-                <th className="text-left p-4 text-zinc-400 text-sm">
+                <th className="text-left p-4 text-blue-600 text-sm">
                   {t("date")}
                 </th>
               </tr>
@@ -135,8 +135,8 @@ export default function VendorDashboardPage() {
                   key={`${sale.orderId}-${index}`}
                   className="border-b border-zinc-800 hover:bg-zinc-800/50 transition"
                 >
-                  <td className="p-4 text-zinc-100">{sale.productTitle}</td>
-                  <td className="p-4 text-zinc-300">{sale.quantity}</td>
+                  <td className="p-4 text-zinc-700">{sale.productTitle}</td>
+                  <td className="p-4 text-zinc-700">{sale.quantity}</td>
                   <td className="p-4 text-amber-400 font-semibold">
                     ${sale.price}
                   </td>
@@ -147,7 +147,7 @@ export default function VendorDashboardPage() {
                       {sale.status}
                     </span>
                   </td>
-                  <td className="p-4 text-zinc-400 text-sm">
+                  <td className="p-4 text-zinc-700 text-sm">
                     {new Date(sale.createdAt).toLocaleDateString()}
                   </td>
                 </tr>

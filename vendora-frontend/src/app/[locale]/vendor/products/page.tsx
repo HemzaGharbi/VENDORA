@@ -169,14 +169,14 @@ export default function VendorProductsPage() {
       </div>
 
       {showForm && (
-        <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
-          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 w-full max-w-lg max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 bg-white flex items-center justify-center z-50 p-4">
+          <div className="bg-white border border-zinc-800 rounded-2xl p-6 w-full max-w-lg max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-xl font-bold">
                 {editingProduct ? "Edit Product" : "Add Product"}
               </h2>
               <button onClick={resetForm}>
-                <X size={20} className="text-zinc-400 hover:text-white" />
+                <X size={20} className="text-zinc-700 hover:text-black" />
               </button>
             </div>
 
@@ -185,14 +185,14 @@ export default function VendorProductsPage() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Title"
-                className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-amber-400"
+                className="w-full bg-white border border-zinc-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-blue-600"
               />
               <textarea
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Description"
                 rows={3}
-                className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-amber-400"
+                className="w-full bg-white border border-zinc-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-blue-600"
               />
               <div className="grid grid-cols-2 gap-4">
                 <input
@@ -200,20 +200,20 @@ export default function VendorProductsPage() {
                   onChange={(e) => setPrice(e.target.value)}
                   type="number"
                   placeholder="Price"
-                  className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-amber-400"
+                  className="w-full bg-white border border-zinc-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-blue-600"
                 />
                 <input
                   value={stock}
                   onChange={(e) => setStock(e.target.value)}
                   type="number"
                   placeholder="Stock"
-                  className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-amber-400"
+                  className="w-full bg-white border border-zinc-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-blue-600"
                 />
               </div>
               <select
                 value={categoryId}
                 onChange={(e) => setCategoryId(e.target.value)}
-                className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-amber-400"
+                className="w-full bg-white border border-zinc-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-blue-600"
               >
                 <option value="">Select category</option>
                 {categories.map((cat) => (
@@ -225,7 +225,7 @@ export default function VendorProductsPage() {
               <select
                 value={type}
                 onChange={(e) => setType(e.target.value)}
-                className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-amber-400"
+                className="w-full bg-white border border-zinc-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-blue-600"
               >
                 <option value="MEN">Men</option>
                 <option value="WOMEN">Women</option>
@@ -235,10 +235,10 @@ export default function VendorProductsPage() {
 
               {/* Images */}
               <div>
-                <label className="block text-sm text-zinc-400 mb-1">
+                <label className="block text-sm text-zinc-700 mb-1">
                   Images (Max 3)
                   {editingProduct && (
-                    <span className="text-zinc-500 ml-1">
+                    <span className="text-zinc-700 ml-1">
                       — leave empty to keep current images
                     </span>
                   )}
@@ -249,7 +249,7 @@ export default function VendorProductsPage() {
                   multiple
                   onChange={handleImageChange}
                   disabled={images.length >= 3}
-                  className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-2 text-sm disabled:opacity-50"
+                  className="w-full bg-white border border-zinc-700 rounded-lg px-4 py-2 text-sm disabled:opacity-50"
                 />
 
                 {/* ✅ Preview الصور الحالية لو في تعديل ومفيش صور جديدة */}
@@ -298,13 +298,13 @@ export default function VendorProductsPage() {
                 <button
                   onClick={handleSubmit}
                   disabled={submitting}
-                  className="flex-1 bg-amber-400 text-black py-2 rounded-xl font-semibold hover:bg-amber-300 transition disabled:opacity-50"
+                  className="flex-1 bg-green-300 text-black py-2 rounded-xl font-semibold hover:bg-amber-300 transition disabled:opacity-50"
                 >
                   {submitting ? "..." : "Save"}
                 </button>
                 <button
                   onClick={resetForm}
-                  className="flex-1 bg-zinc-800 text-white py-2 rounded-xl font-semibold hover:bg-zinc-700 transition"
+                  className="flex-1 bg-red-400 text-white py-2 rounded-xl font-semibold hover:bg-zinc-700 transition"
                 >
                   Cancel
                 </button>
@@ -314,15 +314,15 @@ export default function VendorProductsPage() {
         </div>
       )}
 
-      <div className="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden">
+      <div className="bg-white border border-zinc-800 rounded-2xl overflow-hidden">
         <table className="w-full">
           <thead>
             <tr className="border-b border-zinc-800">
-              <th className="text-left p-4 text-zinc-400 text-sm">Image</th>
-              <th className="text-left p-4 text-zinc-400 text-sm">Title</th>
-              <th className="text-left p-4 text-zinc-400 text-sm">Price</th>
-              <th className="text-left p-4 text-zinc-400 text-sm">Stock</th>
-              <th className="text-left p-4 text-zinc-400 text-sm">Actions</th>
+              <th className="text-left p-4 text-blue-700 text-sm">Image</th>
+              <th className="text-left p-4 text-blue-700 text-sm">Title</th>
+              <th className="text-left p-4 text-blue-700 text-sm">Price</th>
+              <th className="text-left p-4 text-blue-700 text-sm">Stock</th>
+              <th className="text-left p-4 text-blue-700 text-sm">Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -332,7 +332,7 @@ export default function VendorProductsPage() {
                 className="border-b border-zinc-800 hover:bg-zinc-800/50 transition"
               >
                 <td className="p-4">
-                  <div className="relative w-12 h-12 bg-zinc-800 rounded-lg overflow-hidden">
+                  <div className="relative w-12 h-12 rounded-lg overflow-hidden">
                     {product.images[0] ? (
                       <Image
                         src={product.images[0]}
@@ -342,30 +342,30 @@ export default function VendorProductsPage() {
                         className="object-cover"
                       />
                     ) : (
-                      <div className="flex items-center justify-center h-full text-zinc-600 text-xs">
+                      <div className="flex items-center justify-center h-full text-zinc-700 text-xs">
                         N/A
                       </div>
                     )}
                   </div>
                 </td>
-                <td className="p-4 text-zinc-100 font-medium">
+                <td className="p-4 text-zinc-700 font-medium">
                   {product.title}
                 </td>
                 <td className="p-4 text-amber-400 font-bold">
-                  ${product.price}
+                  {product.price} DZ
                 </td>
-                <td className="p-4 text-zinc-300">{product.stock}</td>
+                <td className="p-4 text-zinc-700">{product.stock}</td>
                 <td className="p-4">
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => handleEdit(product)}
-                      className="text-zinc-400 hover:text-amber-400 transition"
+                      className="text-zinc-700 hover:text-amber-400 transition"
                     >
                       <Pencil size={16} />
                     </button>
                     <button
                       onClick={() => handleDelete(product.id)}
-                      className="text-zinc-400 hover:text-red-400 transition"
+                      className="text-zinc-700 hover:text-red-400 transition"
                     >
                       <Trash2 size={16} />
                     </button>

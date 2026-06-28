@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useAuthStore } from "@/store/auth.store";
 import { userApi } from "@/lib/user";
 import { toast } from "sonner";
-import { User, Lock } from "lucide-react";
+import { User, Lock, Eye, EyeOff } from "lucide-react";
 
 export default function VendorProfilePage() {
   const { user, setAuth, token } = useAuthStore();
@@ -18,6 +18,7 @@ export default function VendorProfilePage() {
 
   const [oldPassword, setOldPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleUpdateProfile = async () => {
     try {
@@ -57,7 +58,7 @@ export default function VendorProfilePage() {
       <h1 className="text-3xl font-bold text-amber-400">Profile</h1>
 
       {/* Profile Info */}
-      <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
+      <div className="bg-white border border-zinc-800 rounded-2xl p-6">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-amber-400 rounded-full flex items-center justify-center">
@@ -76,19 +77,19 @@ export default function VendorProfilePage() {
         {editing ? (
           <div className="space-y-4">
             <div>
-              <label className="block text-sm text-zinc-400 mb-1">Email</label>
+              <label className="block text-sm text-zinc-700 mb-1">Email</label>
               <input
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-amber-400"
+                className="w-full bg-white border border-zinc-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-amber-400"
               />
             </div>
             <div>
-              <label className="block text-sm text-zinc-400 mb-1">Phone</label>
+              <label className="block text-sm text-zinc-700 mb-1">Phone</label>
               <input
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-amber-400"
+                className="w-full bg-white border border-zinc-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-amber-400"
               />
             </div>
             <button
@@ -102,15 +103,15 @@ export default function VendorProfilePage() {
         ) : (
           <div className="space-y-3">
             <div className="flex justify-between">
-              <span className="text-zinc-400">Email</span>
+              <span className="text-zinc-700">Email</span>
               <span>{user.email}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-zinc-400">Phone</span>
+              <span className="text-zinc-700">Phone</span>
               <span>{user.phone}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-zinc-400">Role</span>
+              <span className="text-zinc-700">Role</span>
               <span className="text-amber-400">{user.role}</span>
             </div>
           </div>
@@ -118,10 +119,10 @@ export default function VendorProfilePage() {
       </div>
 
       {/* Change Password */}
-      <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
+      <div className="bg-white border border-zinc-800 rounded-2xl p-6">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-zinc-800 rounded-full flex items-center justify-center">
+            <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center">
               <Lock size={20} className="text-amber-400" />
             </div>
             <h2 className="text-xl font-semibold">Change Password</h2>
@@ -137,25 +138,33 @@ export default function VendorProfilePage() {
         {changingPassword && (
           <div className="space-y-4">
             <div>
-              <label className="block text-sm text-zinc-400 mb-1">
+              <label className="block text-sm text-zinc-700 mb-1">
                 Old Password
               </label>
               <input
-                type="password"
+                type={showPassword ? "text" : "password"}
                 value={oldPassword}
                 onChange={(e) => setOldPassword(e.target.value)}
-                className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-amber-400"
+                className="w-full bg-white border border-zinc-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-amber-400"
               />
             </div>
             <div>
-              <label className="block text-sm text-zinc-400 mb-1">
+              <button
+                type="button"
+                className="absolute right-10 text-zinc-700 hover:text-zinc-700 transition"
+                onClick={() => setShowPassword(!showPassword)}
+              >
+                {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+              </button>
+              <label className="block text-sm text-zinc-700 mb-1">
                 New Password
               </label>
+
               <input
-                type="password"
+                type={showPassword ? "text" : "password"}
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-amber-400"
+                className="w-full bg-white border border-zinc-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-1 focus:ring-amber-400"
               />
             </div>
             <button

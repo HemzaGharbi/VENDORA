@@ -58,7 +58,7 @@ export default function ProductsPage() {
       <div className="relative mb-6">
         <Search
           size={18}
-          className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500"
+          className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-700"
         />
         <input
           type="text"
@@ -76,8 +76,8 @@ export default function ProductsPage() {
             onClick={() => setActiveType(type.value)}
             className={`px-4 py-2 rounded-full text-sm font-semibold transition ${
               activeType === type.value
-                ? "bg-amber-400 text-black"
-                : "bg-zinc-800 text-zinc-400 hover:text-white"
+                ? "bg-green-300 text-black"
+                : "bg-amber-300 text-zinc-700 hover:text-white"
             }`}
           >
             {t(type.label)}
@@ -90,7 +90,7 @@ export default function ProductsPage() {
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-amber-400"></div>
         </div>
       ) : products.length === 0 ? (
-        <p className="text-gray-500 text-center py-10 bg-zinc-900 rounded-2xl border border-zinc-800">
+        <p className="text-gray-700 text-center py-10 bg-white rounded-2xl border border-zinc-800">
           {t("noProducts")}
         </p>
       ) : (
@@ -98,10 +98,10 @@ export default function ProductsPage() {
           {products.map((product) => (
             <div
               key={product.id}
-              className="bg-zinc-900 border border-zinc-800 rounded-2xl shadow-sm overflow-hidden hover:shadow-md hover:border-zinc-700 transition"
+              className="bg-gray-300 border border-zinc-800 rounded-2xl shadow-sm overflow-hidden hover:shadow-md hover:border-zinc-700 transition"
             >
               <Link href={`/${locale}/products/${product.id}`}>
-                <div className="relative h-60 bg-zinc-800">
+                <div className="relative h-60 bg-white">
                   {product.images && product.images[0] ? (
                     <Image
                       src={product.images[0]}
@@ -119,10 +119,10 @@ export default function ProductsPage() {
 
               <div className="p-4 text-white">
                 <Link href={`/${locale}/products/${product.id}`}>
-                  <h3 className="font-semibold text-lg mb-1 hover:underline text-zinc-100 truncate">
+                  <h3 className="font-semibold text-lg mb-1 hover:underline text-zinc-700 truncate">
                     {product.title}
                   </h3>
-                  <p className="text-zinc-400 text-sm mb-3 truncate">
+                  <p className="text-zinc-700 text-sm mb-3 truncate">
                     {product.description}
                   </p>
                   <p className="text-green-700 font-bold text-sm mb-3 truncate">

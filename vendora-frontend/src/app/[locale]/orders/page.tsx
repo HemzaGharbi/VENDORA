@@ -76,19 +76,19 @@ export default function OrdersPage() {
   };
 
   const getStatusColor = (status: string) => {
-    switch (status) {
+        switch (status) {
       case "PENDING":
-        return "text-yellow-400 bg-yellow-400/10";
+        return "text-yellow-400 bg-yellow-500/10";
       case "CONFIRMED":
-        return "text-blue-400 bg-blue-400/10";
+        return "text-black bg-blue-500";
       case "SHIPPED":
-        return "text-purple-400 bg-purple-400/10";
+        return "text-black bg-green-300";
       case "DELIVERED":
-        return "text-green-400 bg-green-400/10";
+        return "text-black bg-green-400";
       case "CANCELLED":
-        return "text-red-400 bg-red-400/10";
+        return "text-black bg-red-400";
       default:
-        return "text-zinc-400 bg-zinc-400/10";
+        return "text-zinc-700 bg-white";
     }
   };
 
@@ -101,14 +101,14 @@ export default function OrdersPage() {
   }
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-white text-black">
       <div className="max-w-4xl mx-auto px-4 py-10">
         <h1 className="text-3xl font-bold mb-8 text-amber-400">{t("title")}</h1>
 
         {orders.length === 0 ? (
           <div className="text-center py-20">
-            <ShoppingBag size={60} className="mx-auto text-zinc-600 mb-4" />
-            <p className="text-zinc-400 text-lg mb-6">{t("noOrders")}</p>
+            <ShoppingBag size={60} className="mx-auto text-zinc-700 mb-4" />
+            <p className="text-zinc-700 text-lg mb-6">{t("noOrders")}</p>
             <Link
               href={`/${locale}/products`}
               className="bg-amber-400 text-black px-6 py-3 rounded-xl font-semibold hover:bg-amber-300 transition"
@@ -121,16 +121,13 @@ export default function OrdersPage() {
             {orders.map((order) => (
               <div
                 key={order.id}
-                className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6"
+                className="bg-white border border-zinc-800 rounded-2xl p-6"
               >
                 {/* Order Header */}
                 <div className="flex items-center justify-between mb-4">
                   <div>
-                    <p className="text-zinc-400 text-xs mb-1">
+                    <p className="text-zinc-700 text-xs mb-1">
                       {new Date(order.createdAt).toLocaleDateString()}
-                    </p>
-                    <p className="text-zinc-500 text-xs">
-                      #{order.id.slice(0, 8)}
                     </p>
                   </div>
                   <div className="flex items-center gap-3">
@@ -140,7 +137,7 @@ export default function OrdersPage() {
                       {t(order.status as keyof typeof t)}
                     </span>
                     <span className="text-amber-400 font-bold">
-                      ${order.totalPrice.toFixed(2)}
+                      {order.totalPrice.toFixed(2)} DZ
                     </span>
                   </div>
                 </div>
@@ -149,7 +146,7 @@ export default function OrdersPage() {
                 <div className="space-y-3 mb-4">
                   {order.items.map((item) => (
                     <div key={item.id} className="flex items-center gap-3">
-                      <div className="relative w-12 h-12 bg-zinc-800 rounded-lg overflow-hidden">
+                      <div className="relative w-12 h-12 bg-white rounded-lg overflow-hidden">
                         {item.product.images[0] ? (
                           <Image
                             src={item.product.images[0]}
@@ -159,17 +156,17 @@ export default function OrdersPage() {
                             className="object-cover"
                           />
                         ) : (
-                          <div className="flex items-center justify-center h-full text-zinc-600 text-xs">
+                          <div className="flex items-center justify-center h-full text-zinc-700 text-xs">
                             N/A
                           </div>
                         )}
                       </div>
                       <div className="flex-1">
-                        <p className="text-sm text-zinc-100">
+                        <p className="text-sm text-zinc-700">
                           {item.product.title}
                         </p>
-                        <p className="text-xs text-zinc-400">
-                          x{item.quantity} • ${item.price}
+                        <p className="text-xs text-zinc-700">
+                          x {item.quantity} • {item.price} DZ
                         </p>
                       </div>
                     </div>
@@ -181,7 +178,7 @@ export default function OrdersPage() {
                   <button
                     onClick={() => handleCancel(order.id)}
                     disabled={cancellingId === order.id}
-                    className="text-red-400 hover:text-red-300 text-sm transition disabled:opacity-50"
+                    className="text-red-400 hover:text-red-400 text-sm transition disabled:opacity-50"
                   >
                     {cancellingId === order.id ? "..." : t("cancel")}
                   </button>

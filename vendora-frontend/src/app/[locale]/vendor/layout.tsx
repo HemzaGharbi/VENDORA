@@ -49,7 +49,7 @@ export default function VendorLayout({
 
   return (
     <div className="min-h-screen bg-white text-black">
-      {/* ✅ Top bar للموبايل بس */}
+
       <div className="md:hidden flex items-center justify-between p-4 border-b border-zinc-800">
         <button onClick={() => setSidebarOpen(true)} className="text-black">
           <Menu size={24} />
@@ -59,10 +59,10 @@ export default function VendorLayout({
       </div>
 
       <div className="flex">
-        {/* ✅ Sidebar - يظهر دايماً في الديسكتوب، ويتحكم فيه في الموبايل */}
+        
         <aside
           className={`
-            fixed md:static top-0 left-0 h-full w-64 bg-gray-200 border-r border-zinc-800 p-6 flex flex-col gap-2 z-50
+            fixed md:static top-0 left-0 h-full w-64 bg-white border-r border-zinc-800 p-6 flex flex-col gap-2 z-50
             transition-transform duration-300
             ${sidebarOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}
           `}
@@ -91,7 +91,7 @@ export default function VendorLayout({
               className={`flex items-center gap-3 px-4 py-3 rounded-xl transition text-sm font-medium ${
                 pathname === item.href
                   ? "bg-amber-400 text-black"
-                  : "text-zinc-400 hover:text-white hover:bg-zinc-800"
+                  : "text-zinc-700 hover:text-black hover:bg-zinc-300"
               }`}
             >
               <item.icon size={18} />
