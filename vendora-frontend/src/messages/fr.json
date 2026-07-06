@@ -57,7 +57,10 @@
     "reviews": "Avis",
     "noReviews": "Aucun avis",
     "backToProducts": "Retour aux produits",
-    "BuyNow": "Acheter maintenant"
+    "BuyNow": "Acheter maintenant",
+    "selectSize": "Choisir la taille",
+    "selectColor": "Choisir la couleur",
+    "selectVariant": "Veuillez sélectionner la taille et la couleur"
   },
 
   "cart": {

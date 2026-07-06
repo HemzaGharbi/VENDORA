@@ -58,7 +58,10 @@
     "reviews": "التقييمات",
     "noReviews": "لا توجد تقييمات",
     "backToProducts": "العودة للمنتجات",
-    "BuyNow": "اشترِ الآن"
+    "BuyNow": "اشترِ الآن",
+    "selectSize": "اختر المقاس",
+    "selectColor": "اختر اللون",
+    "selectVariant": "الرجاء اختيار المقاس واللون"
   },
 
   "cart": {

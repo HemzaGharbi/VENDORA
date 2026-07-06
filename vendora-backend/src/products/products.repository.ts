@@ -41,7 +41,9 @@ export class ProductsRepository {
     } = query;
 
     const skip = (page - 1) * limit;
-    const where: any = {};
+
+    // ✅ استبعاد المنتجات المحذوفة (soft-deleted) من كل نتائج findAll
+    const where: any = { isDeleted: false };
 
     if (search) {
       where.OR = [
@@ -65,7 +67,8 @@ export class ProductsRepository {
         where,
         skip,
         take: limit,
-        include: { category: true },
+        include: { category: true, variants: true },
+
         orderBy: { createdAt: 'desc' },
       }),
       this.prisma.product.count({ where }),
@@ -84,9 +87,10 @@ export class ProductsRepository {
   }
 
   async findOne(id: string): Promise<Product | null> {
-    return this.prisma.product.findUnique({
-      where: { id },
-      include: { category: true },
+    // ✅ استخدمنا findFirst بدل findUnique عشان نقدر نضيف شرط isDeleted
+    return this.prisma.product.findFirst({
+      where: { id, isDeleted: false },
+      include: { category: true, variants: true },
     });
   }
 
@@ -108,8 +112,9 @@ export class ProductsRepository {
   }
 
   async delete(id: string): Promise<Product> {
-    return this.prisma.product.delete({
+    return this.prisma.product.update({
       where: { id },
+      data: { isDeleted: true },
     });
   }
 

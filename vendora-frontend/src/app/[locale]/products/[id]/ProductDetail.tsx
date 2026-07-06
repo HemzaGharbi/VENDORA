@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { productsApi, Product } from "@/lib/products";
 import Image from "next/image";
@@ -9,12 +9,16 @@ import Link from "next/link";
 import { useCart } from "@/hooks/useCart";
 import WishlistButton from "@/components/WishlistButton";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
 export default function ProductDetail({ id }: { id: string }) {
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
   const [quantity, setQuantity] = useState(1);
   const [activeImage, setActiveImage] = useState(0);
+  const [selectedSize, setSelectedSize] = useState<string | null>(null);
+  const [selectedColor, setSelectedColor] = useState<string | null>(null);
+
   const { addToCart, addingId: adding } = useCart();
   const locale = useLocale();
   const t = useTranslations("products");
@@ -34,6 +38,54 @@ export default function ProductDetail({ id }: { id: string }) {
     fetchProduct();
   }, [id]);
 
+  const selectedVariant = useMemo(() => {
+    if (!product || product.variants.length === 0) return null;
+    if (!selectedSize || !selectedColor) return null;
+    return (
+      product.variants.find(
+        (v) => v.size === selectedSize && v.color === selectedColor,
+      ) ?? null
+    );
+  }, [selectedSize, selectedColor, product]);
+
+  // ✅ الـ sizes والـ colors المتاحة
+  const sizes = product
+    ? [...new Set(product.variants.map((v) => v.size))]
+    : [];
+  const colors = selectedSize
+    ? (product?.variants
+        .filter((v) => v.size === selectedSize && v.stock > 0)
+        .map((v) => v.color) ?? [])
+    : [];
+
+  // ✅ الـ stock المتاح
+  const availableStock = (() => {
+    if (!product) return 0;
+    if (product.variants.length > 0) {
+      return selectedVariant ? selectedVariant.stock : 0;
+    }
+    return product.stock;
+  })();
+
+  const handleAddToCart = async (redirectToCart: boolean = false) => {
+    if (!product) return;
+
+    // ✅ تحقق إن اختار variant لو في variants
+    if (product.variants.length > 0 && !selectedVariant) {
+      toast.error("Please select size and color first");
+      return;
+    }
+
+    try {
+      await addToCart(product.id, quantity, selectedVariant?.id);
+      if (redirectToCart) {
+        router.push(`/${locale}/cart`);
+      }
+    } catch (error) {
+      console.error("Error adding to cart:", error);
+    }
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-white">
@@ -49,19 +101,6 @@ export default function ProductDetail({ id }: { id: string }) {
       </div>
     );
   }
-  const handleAddToCart = async (redirectToCart: boolean = false) => {
-    if (!product) return;
-
-    try {
-      await addToCart(product.id, quantity);
-
-      if (redirectToCart) {
-        router.push(`/${locale}/cart`);
-      }
-    } catch (error) {
-      console.error("Error adding to cart:", error);
-    }
-  };
 
   return (
     <div className="min-h-screen bg-white text-black">
@@ -74,6 +113,7 @@ export default function ProductDetail({ id }: { id: string }) {
         </Link>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+          {/* Images */}
           <div>
             <div className="relative h-96 bg-white rounded-2xl overflow-hidden mb-4">
               {product.images[activeImage] ? (
@@ -99,7 +139,7 @@ export default function ProductDetail({ id }: { id: string }) {
                     className={`relative w-16 h-16 rounded-lg overflow-hidden border-2 transition ${
                       activeImage === index
                         ? "border-amber-400"
-                        : "border-zinc-700"
+                        : "border-zinc-200"
                     }`}
                   >
                     <Image
@@ -115,8 +155,9 @@ export default function ProductDetail({ id }: { id: string }) {
             )}
           </div>
 
+          {/* Info */}
           <div className="flex flex-col gap-4">
-            <span className="text-xs bg-white text-zinc-700 px-3 py-1 rounded-full w-fit">
+            <span className="text-xs bg-gray-100 text-zinc-700 px-3 py-1 rounded-full w-fit">
               {product.type}
             </span>
 
@@ -130,15 +171,81 @@ export default function ProductDetail({ id }: { id: string }) {
             <p className="text-4xl font-bold text-amber-400">
               {product.price} DZ
             </p>
-            <p
-              className={`text-sm font-semibold ${product.stock > 0 ? "text-green-400" : "text-red-400"}`}
-            >
-              {product.stock > 0
-                ? `✓ ${"in Stock"} (${product.stock})`
-                : `✗ ${"Out Of Stock"}`}
-            </p>
 
-            {product.stock > 0 && (
+            {/* ✅ Size Selector */}
+            {sizes.length > 0 && (
+              <div>
+                <p className="font-semibold mb-2 text-gray-700">Select Size</p>
+                <div className="flex gap-2 flex-wrap">
+                  {sizes.map((size) => (
+                    <button
+                      key={size}
+                      onClick={() => {
+                        setSelectedSize(size);
+                        setSelectedColor(null);
+                      }}
+                      className={`px-4 py-2 rounded-lg border-2 text-sm font-semibold transition ${
+                        selectedSize === size
+                          ? "border-amber-400 bg-amber-50 text-amber-600"
+                          : "border-gray-200 hover:border-gray-400"
+                      }`}
+                    >
+                      {size}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* ✅ Color Selector */}
+            {selectedSize && colors.length > 0 && (
+              <div>
+                <p className="font-semibold mb-2 text-gray-700">Select Color</p>
+                <div className="flex gap-2 flex-wrap">
+                  {colors.map((color) => (
+                    <button
+                      key={color}
+                      onClick={() => setSelectedColor(color)}
+                      className={`px-4 py-2 rounded-lg border-2 text-sm font-semibold transition ${
+                        selectedColor === color
+                          ? "border-amber-400 bg-amber-50 text-amber-600"
+                          : "border-gray-200 hover:border-gray-400"
+                      }`}
+                    >
+                      {color}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* ✅ Stock */}
+            {product.variants.length > 0 ? (
+              selectedVariant ? (
+                <p
+                  className={`text-sm font-semibold ${selectedVariant.stock > 0 ? "text-green-500" : "text-red-500"}`}
+                >
+                  {selectedVariant.stock > 0
+                    ? `✓ In Stock (${selectedVariant.stock})`
+                    : "✗ Out Of Stock"}
+                </p>
+              ) : (
+                <p className="text-sm text-gray-400">
+                  Please select size and color
+                </p>
+              )
+            ) : (
+              <p
+                className={`text-sm font-semibold ${product.stock > 0 ? "text-green-500" : "text-red-500"}`}
+              >
+                {product.stock > 0
+                  ? `✓ In Stock (${product.stock})`
+                  : "✗ Out Of Stock"}
+              </p>
+            )}
+
+            {/* Quantity */}
+            {availableStock > 0 && (
               <div className="flex items-center gap-3">
                 <button
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
@@ -151,7 +258,7 @@ export default function ProductDetail({ id }: { id: string }) {
                 </span>
                 <button
                   onClick={() =>
-                    setQuantity((q) => Math.min(product.stock, q + 1))
+                    setQuantity((q) => Math.min(availableStock, q + 1))
                   }
                   className="w-8 h-8 bg-green-300 rounded-lg flex items-center justify-center hover:bg-green-700 transition"
                 >
@@ -160,17 +267,21 @@ export default function ProductDetail({ id }: { id: string }) {
                 <WishlistButton productId={product.id} />
               </div>
             )}
+
+            {/* Add to Cart */}
             <button
               onClick={() => handleAddToCart(false)}
-              disabled={adding !== null || product.stock === 0}
+              disabled={adding !== null || availableStock === 0}
               className="flex items-center justify-center gap-2 bg-amber-400 text-black py-3 rounded-xl font-semibold hover:bg-amber-300 transition disabled:opacity-50 mt-2"
             >
               <ShoppingBag size={20} />
-              {adding !== null ? "..." : "addToCart"}
+              {adding !== null ? "..." : "Add to Cart"}
             </button>
 
+            {/* Buy Now */}
             <button
               onClick={() => handleAddToCart(true)}
+              disabled={adding !== null || availableStock === 0}
               className="flex items-center justify-center gap-2 bg-amber-400 text-black py-3 rounded-xl font-semibold hover:bg-amber-300 transition disabled:opacity-50 mt-2"
             >
               <CreditCard size={20} />

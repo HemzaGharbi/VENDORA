@@ -6,8 +6,16 @@ export const cartApi = {
     return res.data;
   },
 
-  addToCart: async (productId: string, quantity: number = 1) => {
-    const res = await api.post("/cart", { productId, quantity });
+  addToCart: async (
+    productId: string,
+    quantity: number = 1,
+    variantId?: string,
+  ) => {
+    const res = await api.post("/cart", {
+      productId,
+      quantity,
+      ...(variantId ? { variantId } : {}),
+    });
     return res.data;
   },
 

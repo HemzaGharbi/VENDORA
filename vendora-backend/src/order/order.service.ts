@@ -5,13 +5,13 @@ import {
 } from '@nestjs/common';
 import { PrismaService } from 'prisma/prisma.service';
 import { UpdateOrderStatusDto } from './order.dto';
-import { NotificationService } from 'src/notification/notification.service'; // ✅
+import { NotificationService } from 'src/notification/notification.service';
 
 @Injectable()
 export class OrderService {
   constructor(
     private readonly prisma: PrismaService,
-    private readonly notification: NotificationService, // ✅
+    private readonly notification: NotificationService,
   ) {}
 
   async createFromCart(userId: string, addressId: string) {
@@ -28,7 +28,10 @@ export class OrderService {
       where: { userId },
       include: {
         items: {
-          include: { product: true },
+          include: {
+            product: true,
+            variant: true,
+          },
         },
       },
     });
@@ -43,20 +46,33 @@ export class OrderService {
 
     const order = await this.prisma.$transaction(async (tx) => {
       for (const item of cart.items) {
-        const dbProduct = await tx.product.findUnique({
-          where: { id: item.productId },
-        });
-
-        if (!dbProduct || dbProduct.stock < item.quantity) {
-          throw new BadRequestException(
-            `Not enough stock for ${item.product.title}. Only ${dbProduct?.stock || 0} left.`,
-          );
+        if (item.variantId) {
+          const variant = await tx.productVariant.findUnique({
+            where: { id: item.variantId },
+          });
+          if (!variant || variant.stock < item.quantity) {
+            throw new BadRequestException(
+              `Not enough stock for ${item.product.title} (${item.variant?.size} - ${item.variant?.color})`,
+            );
+          }
+          await tx.productVariant.update({
+            where: { id: item.variantId },
+            data: { stock: { decrement: item.quantity } },
+          });
+        } else {
+          const dbProduct = await tx.product.findUnique({
+            where: { id: item.productId },
+          });
+          if (!dbProduct || dbProduct.stock < item.quantity) {
+            throw new BadRequestException(
+              `Not enough stock for ${item.product.title}`,
+            );
+          }
+          await tx.product.update({
+            where: { id: item.productId },
+            data: { stock: { decrement: item.quantity } },
+          });
         }
-
-        await tx.product.update({
-          where: { id: item.productId },
-          data: { stock: { decrement: item.quantity } },
-        });
       }
 
       const createdOrder = await tx.order.create({
@@ -69,36 +85,37 @@ export class OrderService {
               productId: item.productId,
               quantity: item.quantity,
               price: item.product.price,
+              variantId: item.variantId ?? null,
             })),
           },
         },
         include: {
           items: {
-            include: { product: true },
+            include: {
+              product: true,
+              variant: true,
+            },
           },
         },
       });
 
-      await tx.cartItem.deleteMany({
-        where: { cartId: cart.id },
-      });
+      await tx.cartItem.deleteMany({ where: { cartId: cart.id } });
 
       return createdOrder;
     });
 
-    // ✅ بعد نجاح الـ transaction، نعمل إشعار لكل Vendor
     await this.notifyVendors(order);
 
     return order;
   }
 
-  // ✅ إشعار داخلي لكل Vendor عنده منتج في الطلب
   private async notifyVendors(order: {
     id: string;
     items: {
       quantity: number;
       price: number;
       product: { title: string; vendorId: string };
+      variant?: { size: string; color: string } | null;
     }[];
   }) {
     const vendorIds = [
@@ -116,7 +133,12 @@ export class OrderService {
       );
 
       const itemsList = vendorItems
-        .map((item) => `${item.product.title} x${item.quantity}`)
+        .map((item) => {
+          const variantInfo = item.variant
+            ? ` (${item.variant.size} - ${item.variant.color})`
+            : '';
+          return `${item.product.title}${variantInfo} x${item.quantity}`;
+        })
         .join(', ');
 
       const message = `New order received: ${itemsList} — Total: $${total.toFixed(2)}`;
@@ -130,7 +152,10 @@ export class OrderService {
       where: { userId },
       include: {
         items: {
-          include: { product: true },
+          include: {
+            product: true,
+            variant: true, // ✅
+          },
         },
       },
       orderBy: { createdAt: 'desc' },
@@ -142,7 +167,10 @@ export class OrderService {
       where: { id: orderId, userId },
       include: {
         items: {
-          include: { product: true },
+          include: {
+            product: true,
+            variant: true, // ✅
+          },
         },
       },
     });
@@ -165,7 +193,10 @@ export class OrderService {
           where: {
             product: { vendorId },
           },
-          include: { product: true },
+          include: {
+            product: true,
+            variant: true, // ✅
+          },
         },
       },
       orderBy: { createdAt: 'desc' },
@@ -185,7 +216,10 @@ export class OrderService {
       include: {
         user: true,
         items: {
-          include: { product: true },
+          include: {
+            product: true,
+            variant: true, // ✅
+          },
         },
       },
       orderBy: { createdAt: 'desc' },
@@ -202,10 +236,17 @@ export class OrderService {
     if (dto.status === 'CANCELLED' && order.status !== 'CANCELLED') {
       return await this.prisma.$transaction(async (tx) => {
         for (const item of order.items) {
-          await tx.product.update({
-            where: { id: item.productId },
-            data: { stock: { increment: item.quantity } },
-          });
+          if (item.variantId) {
+            await tx.productVariant.update({
+              where: { id: item.variantId },
+              data: { stock: { increment: item.quantity } },
+            });
+          } else {
+            await tx.product.update({
+              where: { id: item.productId },
+              data: { stock: { increment: item.quantity } },
+            });
+          }
         }
         return await tx.order.update({
           where: { id: orderId },
@@ -261,10 +302,17 @@ export class OrderService {
 
     return await this.prisma.$transaction(async (tx) => {
       for (const item of order.items) {
-        await tx.product.update({
-          where: { id: item.productId },
-          data: { stock: { increment: item.quantity } },
-        });
+        if (item.variantId) {
+          await tx.productVariant.update({
+            where: { id: item.variantId },
+            data: { stock: { increment: item.quantity } },
+          });
+        } else {
+          await tx.product.update({
+            where: { id: item.productId },
+            data: { stock: { increment: item.quantity } },
+          });
+        }
       }
 
       return await tx.order.update({

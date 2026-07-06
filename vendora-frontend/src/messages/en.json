@@ -57,7 +57,10 @@
     "reviews": "Reviews",
     "noReviews": "No reviews yet",
     "backToProducts": "Back to Products",
-    "BuyNow": "Buy Now"
+    "BuyNow": "Buy Now",
+    "selectSize": "Select Size",
+    "selectColor": "Select Color",
+    "selectVariant": "Please select size and color"
   },
 
   "cart": {

@@ -9,6 +9,7 @@ import Image from "next/image";
 import { ShoppingBag, Search } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import WishlistButton from "@/components/WishlistButton";
+import router from "next/router";
 
 const TYPES: { label: string; value: ProductType | "ALL" }[] = [
   { label: "all", value: "ALL" },
@@ -51,6 +52,21 @@ export default function ProductsPage() {
 
     return () => clearTimeout(timer);
   }, [searchQuery, activeType, fetchProducts]);
+
+  const handleAddToCart = async (product: Product) => {
+    // إذا كان للمنتج متغيرات (مقاس/لون)، نوجه العميل لصفحة التفاصيل ليختار بنفسه
+    if (product.variants && product.variants.length > 0) {
+      router.push(`/${locale}/products/${product.id}`);
+      return;
+    }
+
+    // إذا كان منتج عادي بدون متغيرات، يتم إضافته مباشرة بكود كمية 1 ومتغير undefined
+    try {
+      await addToCart(product.id, 1);
+    } catch (error) {
+      console.error("Failed to add standard product to cart", error);
+    }
+  };
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-10">
@@ -135,7 +151,7 @@ export default function ProductsPage() {
                     {product.price} DZ
                   </span>
                   <button
-                    onClick={() => addToCart(product.id)}
+                    onClick={() => handleAddToCart(product)}
                     disabled={addingId === product.id}
                     className="bg-amber-400 text-black p-2.5 rounded-xl hover:bg-amber-300 transition disabled:opacity-50"
                   >

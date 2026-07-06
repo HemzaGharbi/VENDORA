@@ -19,6 +19,11 @@ interface CartItem {
     price: number;
     images: string[];
   };
+  variant?: {
+    id: string;
+    size: string;
+    color: string;
+  } | null;
 }
 
 interface Cart {
@@ -170,6 +175,12 @@ export default function CartPage() {
                     <h3 className="font-semibold text-zinc-700">
                       {item.product.title}
                     </h3>
+                    {item.variant && (
+                      <p className="text-xs text-gray-700 mt-0.5">
+                        {item.variant.size} • {item.variant.color}
+                      </p>
+                    )}
+
                     <p className="text-amber-400 font-bold mt-1">
                       ${item.product.price}
                     </p>

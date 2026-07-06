@@ -13,6 +13,7 @@ import { ReviewModule } from './review/review.module';
 import { UploadModule } from './upload/upload.module';
 import { WishlistModule } from './wishlist/wishlist.module';
 import { NotificationModule } from './notification/notification.module';
+import { VariantModule } from './products/variant.module';
 
 @Module({
   imports: [
@@ -30,6 +31,7 @@ import { NotificationModule } from './notification/notification.module';
     WishlistModule,
     WishlistModule,
     NotificationModule,
+    VariantModule,
   ],
   controllers: [AppController],
   providers: [AppService],

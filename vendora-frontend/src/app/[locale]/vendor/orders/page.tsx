@@ -5,10 +5,17 @@ import { orderApi } from "@/lib/order";
 import { toast } from "sonner";
 import Image from "next/image";
 
+interface OrderVariant {
+  id: string;
+  size: string;
+  color: string;
+}
+
 interface OrderItem {
   id: string;
   quantity: number;
   price: number;
+  variant: OrderVariant | null;
   product: {
     title: string;
     images: string[];
@@ -64,17 +71,17 @@ export default function VendorOrdersPage() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case "PENDING":
-        return "text-yellow-400 bg-yellow-500/10";
+        return "text-yellow-400 bg-yellow-400/10";
       case "CONFIRMED":
-        return "text-black bg-blue-500";
+        return "text-blue-400 bg-blue-400/10";
       case "SHIPPED":
-        return "text-black bg-green-300";
+        return "text-purple-400 bg-purple-400/10";
       case "DELIVERED":
-        return "text-black bg-green-400";
+        return "text-green-400 bg-green-400/10";
       case "CANCELLED":
-        return "text-black bg-red-400";
+        return "text-red-400 bg-red-400/10";
       default:
-        return "text-zinc-700 bg-white";
+        return "text-zinc-400 bg-zinc-400/10";
     }
   };
 
@@ -98,7 +105,7 @@ export default function VendorOrdersPage() {
       <h1 className="text-3xl font-bold text-amber-400 mb-8">Orders</h1>
 
       {orders.length === 0 ? (
-        <p className="text-zinc-700 text-center py-10 bg-white rounded-2xl border border-zinc-800">
+        <p className="text-zinc-500 text-center py-10 bg-zinc-900 rounded-2xl border border-zinc-800">
           No orders yet
         </p>
       ) : (
@@ -106,19 +113,19 @@ export default function VendorOrdersPage() {
           {orders.map((order) => (
             <div
               key={order.id}
-              className="bg-white border border-zinc-800 rounded-2xl p-6"
+              className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6"
             >
               {/* Order Header */}
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <p className="text-zinc-700 text-xs mb-1">
+                  <p className="text-zinc-400 text-xs mb-1">
                     {new Date(order.createdAt).toLocaleDateString()}
                   </p>
-                  <p className="text-zinc-700 text-xs">
+                  <p className="text-zinc-500 text-xs">
                     #{order.id.slice(0, 8)}
                   </p>
-                  <p className="text-zinc-900 text-sm mt-1 font-black">
-                    Customer: {order.user?.email} • {order.user?.phone}
+                  <p className="text-zinc-300 text-sm mt-1">
+                    {order.user?.email} • {order.user?.phone}
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
@@ -128,7 +135,7 @@ export default function VendorOrdersPage() {
                     {order.status}
                   </span>
                   <span className="text-amber-400 font-bold">
-                    ${getOrderTotal(order).toFixed(2)}
+                    {getOrderTotal(order).toFixed(2)} DZ
                   </span>
                 </div>
               </div>
@@ -137,7 +144,7 @@ export default function VendorOrdersPage() {
               <div className="space-y-3 mb-4">
                 {order.items.map((item) => (
                   <div key={item.id} className="flex items-center gap-3">
-                    <div className="relative w-12 h-12 bg-white rounded-lg overflow-hidden">
+                    <div className="relative w-12 h-12 bg-zinc-800 rounded-lg overflow-hidden">
                       {item.product.images[0] ? (
                         <Image
                           src={item.product.images[0]}
@@ -147,17 +154,25 @@ export default function VendorOrdersPage() {
                           className="object-cover"
                         />
                       ) : (
-                        <div className="flex items-center justify-center h-full text-zinc-700 text-xs">
+                        <div className="flex items-center justify-center h-full text-zinc-600 text-xs">
                           N/A
                         </div>
                       )}
                     </div>
                     <div className="flex-1">
-                      <p className="text-sm text-zinc-700">
+                      <p className="text-sm text-zinc-100">
                         {item.product.title}
                       </p>
-                      <p className="text-xs text-zinc-700">
-                        x{item.quantity} • ${item.price}
+                      {/* ✅ عرض الـ variant */}
+
+                      {item.variant && (
+                        <p className="text-xs text-zinc-400 mt-0.5">
+                          {item.variant.size} • {item.variant.color}
+                        </p>
+                      )}
+
+                      <p className="text-xs text-zinc-400">
+                        pcs={item.quantity},  prix = {item.price} DZ
                       </p>
                     </div>
                   </div>
@@ -167,7 +182,7 @@ export default function VendorOrdersPage() {
               {/* Update Status */}
               {order.status !== "CANCELLED" && order.status !== "DELIVERED" && (
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-zinc-700 text-sm">Update status:</span>
+                  <span className="text-zinc-400 text-sm">Update status:</span>
                   {["CONFIRMED", "SHIPPED", "DELIVERED"].map((status) => (
                     <button
                       key={status}
@@ -178,7 +193,7 @@ export default function VendorOrdersPage() {
                       className={`text-xs px-3 py-1 rounded-full transition disabled:opacity-50 ${
                         order.status === status
                           ? getStatusColor(status)
-                          : "bg-amber-200 text-zinc-700 hover:text-green-700"
+                          : "bg-zinc-800 text-zinc-400 hover:text-white"
                       }`}
                     >
                       {status}
