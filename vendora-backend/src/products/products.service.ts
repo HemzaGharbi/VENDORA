@@ -19,6 +19,10 @@ export class ProductsService {
     return this.repo.findAll({ search, type });
   }
 
+  async getVendorProducts(vendorId: string) {
+    return this.repo.getVendorProducts(vendorId);
+  }
+
   async findOne(id: string) {
     const product = await this.repo.findOne(id);
     if (!product) {

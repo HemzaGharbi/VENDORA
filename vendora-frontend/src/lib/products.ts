@@ -21,6 +21,7 @@ export interface Product {
     id: string;
     name: string;
   };
+  vendorId?: string;
   variants: ProductVariant[];
 }
 
@@ -63,6 +64,11 @@ export const variantApi = {
     data: { size: string; color: string; stock: number },
   ) => {
     const res = await api.post(`/products/${productId}/variants`, data);
+    return res.data;
+  },
+
+  getVendorProducts: async (vendorId: string): Promise<Product[]> => {
+    const res = await api.get(`/products/vendor/${vendorId}`);
     return res.data;
   },
 

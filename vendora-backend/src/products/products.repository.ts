@@ -118,11 +118,24 @@ export class ProductsRepository {
     });
   }
 
+  async getVendorProducts(vendorId: string) {
+    return this.prisma.product.findMany({
+      where: { vendorId },
+      include: {
+        category: true,
+        variants: true,
+      },
+      orderBy: { createdAt: 'desc' },
+    });
+  }
+
   async getVendorMetrics(vendorId: string) {
     const orderItems = await this.prisma.orderItem.findMany({
       where: {
         product: { vendorId },
-        order: { status: { not: 'CANCELLED' } },
+        order: {
+          status: { not: 'CANCELLED' },
+        },
       },
       include: {
         order: true,
@@ -132,7 +145,7 @@ export class ProductsRepository {
 
     let totalRevenue = 0;
     let totalSold = 0;
-    const uniqueOrderIds = new Set<string>();
+    const pendingOrderIds = new Set<string>();
 
     orderItems.forEach((item) => {
       totalRevenue += item.price * item.quantity;
@@ -141,7 +154,7 @@ export class ProductsRepository {
         item.order.status === 'PENDING' ||
         item.order.status === 'CONFIRMED'
       ) {
-        uniqueOrderIds.add(item.orderId);
+        pendingOrderIds.add(item.orderId);
       }
     });
 
@@ -161,7 +174,7 @@ export class ProductsRepository {
       metrics: {
         totalRevenue,
         totalProductsSold: totalSold,
-        pendingOrders: uniqueOrderIds.size,
+        pendingOrders: pendingOrderIds.size,
       },
       recentSales,
     };

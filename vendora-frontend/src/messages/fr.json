@@ -43,7 +43,7 @@
     "addToCart": "Ajouter au panier",
     "noProducts": "Aucun produit trouvé",
     "price": "Prix",
-    "pieces": "{count} pieces disponible",
+    "pieces": "pieces disponible",
     "all": "Tous",
     "men": "Hommes",
     "women": "Femmes",
@@ -60,7 +60,9 @@
     "BuyNow": "Acheter maintenant",
     "selectSize": "Choisir la taille",
     "selectColor": "Choisir la couleur",
-    "selectVariant": "Veuillez sélectionner la taille et la couleur"
+    "selectVariant": "Veuillez sélectionner la taille et la couleur",
+    "ViewAllProductsFromThisVendor": "Voir tous les produits de cette boutique",
+    "AddToCart": "Ajouter au panier"
   },
 
   "cart": {

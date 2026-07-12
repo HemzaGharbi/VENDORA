@@ -43,7 +43,7 @@
     "addToCart": "Add to Cart",
     "noProducts": "No products found",
     "price": "Price",
-    "pieces": "{count} pieces available",
+    "pieces": "pieces available",
     "all": "All",
     "men": "Men",
     "women": "Women",
@@ -60,7 +60,9 @@
     "BuyNow": "Buy Now",
     "selectSize": "Select Size",
     "selectColor": "Select Color",
-    "selectVariant": "Please select size and color"
+    "selectVariant": "Please select size and color",
+    "AddToCart": "Add to Cart",
+    "ViewAllProductsFromThisVendor": "View all products from this store"
   },
 
   "cart": {
@@ -182,5 +184,4 @@
     "status": "Status",
     "date": "Date"
   }
-
 }

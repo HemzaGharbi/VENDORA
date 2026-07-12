@@ -14,6 +14,7 @@ export default function VendorDashboardPage() {
   useEffect(() => {
     const loadDashboard = async () => {
       try {
+        setLoading(true);
         const res = await vendorApi.getDashboard();
         setData(res);
       } catch (error) {
@@ -42,6 +43,14 @@ export default function VendorDashboardPage() {
     }
   };
 
+  if (!data || !data.metrics) {
+    return (
+      <div className="flex items-center justify-center h-64">
+        <p className="text-zinc-700">Failed to load dashboard</p>
+      </div>
+    );
+  }
+
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
@@ -50,12 +59,10 @@ export default function VendorDashboardPage() {
     );
   }
 
-  if (!data) return null;
-
   const stats = [
     {
       label: t("totalRevenue"),
-      value: `${data.metrics.totalRevenue.toFixed(2)} DZ`,
+      value: `${(data.metrics.totalRevenue ?? 0).toFixed(2)} DZ`,
       icon: DollarSign,
       color: "text-amber-400",
       bg: "bg-amber-400/10",

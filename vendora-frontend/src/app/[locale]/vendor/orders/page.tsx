@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { orderApi } from "@/lib/order";
 import { toast } from "sonner";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 interface OrderVariant {
   id: string;
@@ -35,6 +36,7 @@ interface Order {
 }
 
 export default function VendorOrdersPage() {
+  const t = useTranslations("orders");
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
@@ -172,7 +174,7 @@ export default function VendorOrdersPage() {
                       )}
 
                       <p className="text-xs text-zinc-400">
-                        pcs={item.quantity},  prix = {item.price} DZ
+                        pcs={item.quantity}, prix = {item.price} DZ
                       </p>
                     </div>
                   </div>
@@ -183,22 +185,24 @@ export default function VendorOrdersPage() {
               {order.status !== "CANCELLED" && order.status !== "DELIVERED" && (
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="text-zinc-400 text-sm">Update status:</span>
-                  {["CONFIRMED", "SHIPPED", "DELIVERED"].map((status) => (
-                    <button
-                      key={status}
-                      onClick={() => handleUpdateStatus(order.id, status)}
-                      disabled={
-                        updatingId === order.id || order.status === status
-                      }
-                      className={`text-xs px-3 py-1 rounded-full transition disabled:opacity-50 ${
-                        order.status === status
-                          ? getStatusColor(status)
-                          : "bg-zinc-800 text-zinc-400 hover:text-white"
-                      }`}
-                    >
-                      {status}
-                    </button>
-                  ))}
+                  {(["CONFIRMED", "SHIPPED", "DELIVERED"] as const).map(
+                    (status) => (
+                      <button
+                        key={status}
+                        onClick={() => handleUpdateStatus(order.id, status)}
+                        disabled={
+                          updatingId === order.id || order.status === status
+                        }
+                        className={`text-xs px-3 py-1 rounded-full transition disabled:opacity-50 ${
+                          order.status === status
+                            ? getStatusColor(status)
+                            : "bg-zinc-800 text-zinc-400 hover:text-white"
+                        }`}
+                      >
+                        {t(status)}
+                      </button>
+                    ),
+                  )}
                 </div>
               )}
             </div>

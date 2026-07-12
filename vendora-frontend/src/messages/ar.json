@@ -44,7 +44,7 @@
     "addToCart": "أضف للسلة",
     "noProducts": "لا توجد منتجات",
     "price": "السعر",
-    "pieces": "قطعة متوفرة {count}",
+    "pieces": "قطعة متوفرة",
     "all": "الكل",
     "men": "رجال",
     "women": "نساء",
@@ -61,7 +61,9 @@
     "BuyNow": "اشترِ الآن",
     "selectSize": "اختر المقاس",
     "selectColor": "اختر اللون",
-    "selectVariant": "الرجاء اختيار المقاس واللون"
+    "selectVariant": "الرجاء اختيار المقاس واللون",
+    "ViewAllProductsFromThisVendor": "عرض جميع منتجات هذا المتجر",
+    "AddToCart": "إضافة إلى عربة التسوق"
   },
 
   "cart": {

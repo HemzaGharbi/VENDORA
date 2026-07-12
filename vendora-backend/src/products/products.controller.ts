@@ -47,11 +47,16 @@ export class ProductsController {
     return this.service.findAll(search, type);
   }
 
-  @Get('/vendor/dashboard')
+  @Get('vendor/dashboard')
   @UseGuards(AuthGuard('jwt'), RolesGuard)
   @Roles('VENDOR', 'ADMIN')
   async getDashboard(@CurrentUser() user: any) {
     return this.service.getVendorDashboard(user.id as string);
+  }
+
+  @Get('vendor/:vendorId')
+  getVendorProducts(@Param('vendorId') vendorId: string) {
+    return this.service.getVendorProducts(vendorId);
   }
 
   @Get(':id')

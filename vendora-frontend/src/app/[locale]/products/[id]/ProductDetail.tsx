@@ -139,7 +139,7 @@ export default function ProductDetail({ id }: { id: string }) {
                     className={`relative w-16 h-16 rounded-lg overflow-hidden border-2 transition ${
                       activeImage === index
                         ? "border-amber-400"
-                        : "border-zinc-200"
+                        : "border-zinc-400"
                     }`}
                   >
                     <Image
@@ -175,7 +175,9 @@ export default function ProductDetail({ id }: { id: string }) {
             {/* ✅ Size Selector */}
             {sizes.length > 0 && (
               <div>
-                <p className="font-semibold mb-2 text-gray-700">Select Size</p>
+                <p className="font-semibold mb-2 text-gray-700">
+                  {t("selectSize")}
+                </p>
                 <div className="flex gap-2 flex-wrap">
                   {sizes.map((size) => (
                     <button
@@ -200,7 +202,9 @@ export default function ProductDetail({ id }: { id: string }) {
             {/* ✅ Color Selector */}
             {selectedSize && colors.length > 0 && (
               <div>
-                <p className="font-semibold mb-2 text-gray-700">Select Color</p>
+                <p className="font-semibold mb-2 text-gray-700">
+                  {t("selectColor")}
+                </p>
                 <div className="flex gap-2 flex-wrap">
                   {colors.map((color) => (
                     <button
@@ -226,13 +230,11 @@ export default function ProductDetail({ id }: { id: string }) {
                   className={`text-sm font-semibold ${selectedVariant.stock > 0 ? "text-green-500" : "text-red-500"}`}
                 >
                   {selectedVariant.stock > 0
-                    ? `✓ In Stock (${selectedVariant.stock})`
-                    : "✗ Out Of Stock"}
+                    ? `✓ ${t("inStock")} (${selectedVariant.stock} ${t("pieces")})`
+                    : `✗ ${t("outOfStock")}`}
                 </p>
               ) : (
-                <p className="text-sm text-gray-400">
-                  Please select size and color
-                </p>
+                <p className="text-sm text-gray-400">{t("selectVariant")}</p>
               )
             ) : (
               <p
@@ -275,18 +277,24 @@ export default function ProductDetail({ id }: { id: string }) {
               className="flex items-center justify-center gap-2 bg-amber-400 text-black py-3 rounded-xl font-semibold hover:bg-amber-300 transition disabled:opacity-50 mt-2"
             >
               <ShoppingBag size={20} />
-              {adding !== null ? "..." : "Add to Cart"}
+              {adding !== null ? "..." : t("AddToCart")}
             </button>
 
             {/* Buy Now */}
             <button
               onClick={() => handleAddToCart(true)}
               disabled={adding !== null || availableStock === 0}
-              className="flex items-center justify-center gap-2 bg-amber-400 text-black py-3 rounded-xl font-semibold hover:bg-amber-300 transition disabled:opacity-50 mt-2"
+              className="flex items-center justify-center gap-2 bg-green-400 text-black py-3 rounded-xl font-semibold hover:bg-amber-300 transition disabled:opacity-50 mt-2"
             >
               <CreditCard size={20} />
               {t("BuyNow")}
             </button>
+            <Link
+              className="flex items-center justify-center gap-2 bg-blue-400 text-black py-3 rounded-xl font-semibold hover:bg-amber-300 transition disabled:opacity-50 mt-2"
+              href={`/${locale}/store/${product.vendorId}`}
+            >
+              {t("ViewAllProductsFromThisVendor")}
+            </Link>
           </div>
         </div>
       </div>
