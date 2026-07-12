@@ -10,6 +10,7 @@ import { useCart } from "@/hooks/useCart";
 import WishlistButton from "@/components/WishlistButton";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { useAuthStore } from "@/store/auth.store";
 
 export default function ProductDetail({ id }: { id: string }) {
   const [product, setProduct] = useState<Product | null>(null);
@@ -20,6 +21,7 @@ export default function ProductDetail({ id }: { id: string }) {
   const [selectedColor, setSelectedColor] = useState<string | null>(null);
 
   const { addToCart, addingId: adding } = useCart();
+  const { user, hydrated } = useAuthStore();
   const locale = useLocale();
   const t = useTranslations("products");
   const router = useRouter();
@@ -69,6 +71,9 @@ export default function ProductDetail({ id }: { id: string }) {
 
   const handleAddToCart = async (redirectToCart: boolean = false) => {
     if (!product) return;
+    if (!user) {
+      router.push(`/${locale}/login`);
+    }
 
     // ✅ تحقق إن اختار variant لو في variants
     if (product.variants.length > 0 && !selectedVariant) {
