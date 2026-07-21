@@ -231,6 +231,7 @@ export default function CartPage() {
                 <span className="text-amber-400 font-bold text-xl">
                   ${cart.totalPrice.toFixed(2)}
                 </span>
+                <p>+ تكاليف الشحن </p>
               </div>
               <button
                 onClick={() => router.push(`/${locale}/checkout`)}

@@ -54,13 +54,11 @@ export default function ProductsPage() {
   }, [searchQuery, activeType, fetchProducts]);
 
   const handleAddToCart = async (product: Product) => {
-    // إذا كان للمنتج متغيرات (مقاس/لون)، نوجه العميل لصفحة التفاصيل ليختار بنفسه
     if (product.variants && product.variants.length > 0) {
       router.push(`/${locale}/products/${product.id}`);
       return;
     }
 
-    // إذا كان منتج عادي بدون متغيرات، يتم إضافته مباشرة بكود كمية 1 ومتغير undefined
     try {
       await addToCart(product.id, 1);
     } catch (error) {

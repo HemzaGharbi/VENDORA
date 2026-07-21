@@ -40,9 +40,50 @@ export default function VendorProductsPage() {
   const [submitting, setSubmitting] = useState(false);
 
   const [variants, setVariants] = useState<VariantInput[]>([]);
-  const [variantSize, setVariantSize] = useState("");
-  const [variantColor, setVariantColor] = useState("");
+
+  const [variantSizes, setVariantSizes] = useState<string[]>([]);
+  const [variantColors, setVariantColors] = useState<string[]>([]);
+
+  const [customSizeInput, setCustomSizeInput] = useState("");
+  const [customColorInput, setCustomColorInput] = useState("");
   const [variantStock, setVariantStock] = useState("");
+
+  const [availableSizes, setAvailableSizes] = useState([
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "3XL",
+    "37",
+    "37.5",
+    "38",
+    "38.5",
+    "39",
+    "39.5",
+    "40",
+    "40.5",
+    "41",
+    "41.5",
+    "42",
+    "42.5",
+    "43",
+    "43.5",
+    "44",
+  ]);
+
+  const [presetColors, setPresetColors] = useState([
+    "Black",
+    "White",
+    "Gray",
+    "Red",
+    "Blue",
+    "Green",
+    "Yellow",
+    "Navy",
+    "Beige",
+  ]);
 
   useEffect(() => {
     const loadData = async () => {
@@ -74,8 +115,10 @@ export default function VendorProductsPage() {
     setType("UNISEX");
     setImages([]);
     setVariants([]);
-    setVariantSize("");
-    setVariantColor("");
+    setVariantSizes([]);
+    setVariantColors([]);
+    setCustomSizeInput("");
+    setCustomColorInput("");
     setVariantStock("");
     setEditingProduct(null);
     setShowForm(false);
@@ -116,25 +159,81 @@ export default function VendorProductsPage() {
     setImages((prev) => prev.filter((_, i) => i !== index));
   };
 
-  const addVariant = () => {
-    if (!variantSize || !variantColor || !variantStock) {
-      toast.error("Please fill all variant fields");
+  const addCustomSize = () => {
+    const trimmed = customSizeInput.trim().toUpperCase();
+    if (!trimmed) return;
+
+    if (!availableSizes.includes(trimmed)) {
+      setAvailableSizes([...availableSizes, trimmed]);
+    }
+    if (!variantSizes.includes(trimmed)) {
+      setVariantSizes([...variantSizes, trimmed]);
+    }
+    setCustomSizeInput("");
+  };
+
+  const addCustomColor = () => {
+    const trimmed = customColorInput.trim();
+    if (!trimmed) return;
+
+    const formatted = trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
+
+    if (!presetColors.includes(formatted)) {
+      setPresetColors([...presetColors, formatted]);
+    }
+    if (!variantColors.includes(formatted)) {
+      setVariantColors([...variantColors, formatted]);
+    }
+    setCustomColorInput("");
+  };
+
+  const addBulkVariants = () => {
+    if (variantSizes.length === 0) {
+      toast.error("Please select or add at least one size");
       return;
     }
-    const exists = variants.find(
-      (v) => v.size === variantSize && v.color === variantColor,
-    );
-    if (exists) {
-      toast.error("Variant already added");
+    if (variantColors.length === 0) {
+      toast.error("Please select or add at least one color");
       return;
     }
-    setVariants([
-      ...variants,
-      { size: variantSize, color: variantColor, stock: Number(variantStock) },
-    ]);
-    setVariantSize("");
-    setVariantColor("");
+    if (!variantStock) {
+      toast.error("Please specify the stock count");
+      return;
+    }
+
+    const newVariants = [...variants];
+    let addedCount = 0;
+
+    variantSizes.forEach((size) => {
+      variantColors.forEach((color) => {
+        const exists = newVariants.some(
+          (v) => v.size === size && v.color === color,
+        );
+
+        if (!exists) {
+          newVariants.push({
+            size,
+            color,
+            stock: Number(variantStock),
+          });
+          addedCount++;
+        }
+      });
+    });
+
+    if (addedCount === 0) {
+      toast.error("All selected combinations already exist");
+      return;
+    }
+
+    setVariants(newVariants);
+    toast.success(`Generated ${addedCount} variant options!`);
+
+    setVariantSizes([]);
+    setVariantColors([]);
     setVariantStock("");
+    setCustomSizeInput("");
+    setCustomColorInput("");
   };
 
   const handleSubmit = async () => {
@@ -164,7 +263,6 @@ export default function VendorProductsPage() {
         toast.success("Product added");
       }
 
-      // ✅ استبدل كل الـ variants دفعة واحدة
       if (productId) {
         await variantApi.replaceAll(productId, variants);
       }
@@ -186,7 +284,7 @@ export default function VendorProductsPage() {
     if (!confirm("Are you sure?")) return;
     try {
       await api.delete(`/products/${id}`);
-      setProducts((prev) => prev.filter((p) => p.id !== id)); // ✅ بس كده
+      setProducts((prev) => prev.filter((p) => p.id !== id));
       toast.success("Product deleted");
     } catch {
       toast.error("Failed to delete product");
@@ -252,7 +350,7 @@ export default function VendorProductsPage() {
                   value={stock}
                   onChange={(e) => setStock(e.target.value)}
                   type="number"
-                  placeholder="Stock (no variants)"
+                  placeholder="General Default Stock"
                   className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-1 focus:ring-amber-400"
                 />
               </div>
@@ -283,11 +381,6 @@ export default function VendorProductsPage() {
               <div>
                 <label className="block text-sm text-zinc-400 mb-1">
                   Images (Max 3)
-                  {editingProduct && (
-                    <span className="text-zinc-500 ml-1">
-                      — leave empty to keep current
-                    </span>
-                  )}
                 </label>
                 <input
                   type="file"
@@ -336,59 +429,188 @@ export default function VendorProductsPage() {
                 )}
               </div>
 
-              {/* Variants Section */}
-              <div className="border border-zinc-700 rounded-xl p-4">
-                <h3 className="font-semibold text-zinc-300 mb-3">
-                  Variants (Size + Color + Stock)
+              {/* Custom Multi-Select Dynamic Generator */}
+              <div className="border border-zinc-800 bg-zinc-950 rounded-xl p-4 space-y-4">
+                <h3 className="font-semibold text-amber-400 text-sm">
+                  Bulk Variant Generator (with Custom Overrides)
                 </h3>
-                <div className="grid grid-cols-3 gap-2 mb-3">
-                  <input
-                    value={variantSize}
-                    onChange={(e) => setVariantSize(e.target.value)}
-                    placeholder="Size (S, M...)"
-                    className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-1 focus:ring-amber-400"
-                  />
-                  <input
-                    value={variantColor}
-                    onChange={(e) => setVariantColor(e.target.value)}
-                    placeholder="Color (Red...)"
-                    className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-1 focus:ring-amber-400"
-                  />
-                  <input
-                    value={variantStock}
-                    onChange={(e) => setVariantStock(e.target.value)}
-                    type="number"
-                    placeholder="Stock"
-                    className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-1 focus:ring-amber-400"
-                  />
-                </div>
-                <button
-                  onClick={addVariant}
-                  type="button"
-                  className="text-sm bg-zinc-700 hover:bg-zinc-600 text-white px-4 py-2 rounded-lg transition mb-3"
-                >
-                  + Add Variant
-                </button>
-                {variants.length > 0 && (
-                  <div className="space-y-2">
-                    {variants.map((v, i) => (
-                      <div
-                        key={i}
-                        className="flex items-center justify-between bg-zinc-800 px-3 py-2 rounded-lg text-sm text-zinc-300"
-                      >
-                        <span>
-                          {v.size} • {v.color} • Stock: {v.stock}
-                        </span>
+
+                {/* 1. Dynamic Sizes Area */}
+                <div>
+                  <span className="block text-xs text-zinc-400 mb-1.5 font-medium">
+                    1. Select Sizes ({variantSizes.length} selected)
+                  </span>
+                  <div className="grid grid-cols-5 gap-1.5 max-h-28 overflow-y-auto pr-1 mb-2">
+                    {availableSizes.map((sz) => {
+                      const isChecked = variantSizes.includes(sz);
+                      return (
                         <button
-                          onClick={() =>
-                            setVariants(variants.filter((_, idx) => idx !== i))
-                          }
-                          className="text-red-400 hover:text-red-300"
+                          key={sz}
+                          type="button"
+                          onClick={() => {
+                            if (isChecked) {
+                              setVariantSizes(
+                                variantSizes.filter((s) => s !== sz),
+                              );
+                            } else {
+                              setVariantSizes([...variantSizes, sz]);
+                            }
+                          }}
+                          className={`py-1 px-1.5 rounded text-xs font-semibold border transition text-center ${
+                            isChecked
+                              ? "bg-amber-400 text-black border-amber-400"
+                              : "bg-zinc-800 text-zinc-300 border-zinc-700 hover:border-zinc-500"
+                          }`}
                         >
-                          ✕
+                          {sz}
                         </button>
-                      </div>
-                    ))}
+                      );
+                    })}
+                  </div>
+
+                  {/* Size Dynamic Addition Field */}
+                  <div className="flex gap-2">
+                    <input
+                      value={customSizeInput}
+                      onChange={(e) => setCustomSizeInput(e.target.value)}
+                      placeholder="Size missing? Type it here (e.g. 46, XXL...)"
+                      className="bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-1 text-xs text-white focus:outline-none focus:ring-1 focus:ring-amber-400 flex-1"
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          e.preventDefault();
+                          addCustomSize();
+                        }
+                      }}
+                    />
+                    <button
+                      type="button"
+                      onClick={addCustomSize}
+                      className="bg-zinc-700 hover:bg-zinc-600 text-white text-xs px-3 py-1 rounded-lg"
+                    >
+                      + Size
+                    </button>
+                  </div>
+                </div>
+
+                {/* 2. Dynamic Colors Area */}
+                <div>
+                  <span className="block text-xs text-zinc-400 mb-1.5 font-medium">
+                    2. Select Colors ({variantColors.length} selected)
+                  </span>
+                  <div className="flex flex-wrap gap-1.5 mb-2">
+                    {presetColors.map((col) => {
+                      const isChecked = variantColors.includes(col);
+                      return (
+                        <button
+                          key={col}
+                          type="button"
+                          onClick={() => {
+                            if (isChecked) {
+                              setVariantColors(
+                                variantColors.filter((c) => c !== col),
+                              );
+                            } else {
+                              setVariantColors([...variantColors, col]);
+                            }
+                          }}
+                          className={`py-1 px-2.5 rounded-full text-xs font-medium border transition ${
+                            isChecked
+                              ? "bg-amber-400 text-black border-amber-400"
+                              : "bg-zinc-800 text-zinc-300 border-zinc-700 hover:border-zinc-500"
+                          }`}
+                        >
+                          {col}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Color Dynamic Addition Field */}
+                  <div className="flex gap-2">
+                    <input
+                      value={customColorInput}
+                      onChange={(e) => setCustomColorInput(e.target.value)}
+                      placeholder="Color missing? Type it here (e.g. Purple...)"
+                      className="bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-1 text-xs text-white focus:outline-none focus:ring-1 focus:ring-amber-400 flex-1"
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          e.preventDefault();
+                          addCustomColor();
+                        }
+                      }}
+                    />
+                    <button
+                      type="button"
+                      onClick={addCustomColor}
+                      className="bg-zinc-700 hover:bg-zinc-600 text-white text-xs px-3 py-1 rounded-lg"
+                    >
+                      + Color
+                    </button>
+                  </div>
+                </div>
+
+                {/* 3. Action Execution Bar */}
+                <div className="grid grid-cols-2 gap-3 items-end">
+                  <div>
+                    <span className="block text-xs text-zinc-400 mb-1.5 font-medium">
+                      3. Stock Quantity
+                    </span>
+                    <input
+                      value={variantStock}
+                      onChange={(e) => setVariantStock(e.target.value)}
+                      type="number"
+                      placeholder="Stock amount"
+                      className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-1 focus:ring-amber-400"
+                    />
+                  </div>
+                  <button
+                    onClick={addBulkVariants}
+                    type="button"
+                    className="bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-bold py-2 px-4 rounded-lg h-[38px] transition"
+                  >
+                    ⚡ Generate Combinations
+                  </button>
+                </div>
+
+                {/* Live Matrix Generated List Output */}
+                {variants.length > 0 && (
+                  <div className="border-t border-zinc-800 pt-3">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="text-xs font-semibold text-zinc-400">
+                        Total Custom Target Variants ({variants.length})
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setVariants([])}
+                        className="text-xs text-red-400 hover:text-red-300"
+                      >
+                        Clear Matrix
+                      </button>
+                    </div>
+                    <div className="grid grid-cols-2 gap-1.5 max-h-36 overflow-y-auto pr-1">
+                      {variants.map((v, i) => (
+                        <div
+                          key={i}
+                          className="flex items-center justify-between bg-zinc-800/60 px-2 py-1.5 rounded text-xs text-zinc-300 border border-zinc-800/80"
+                        >
+                          <span className="truncate">
+                            <b className="text-amber-400">{v.size}</b> •{" "}
+                            {v.color} (qty: {v.stock})
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setVariants(
+                                variants.filter((_, idx) => idx !== i),
+                              )
+                            }
+                            className="text-zinc-500 hover:text-red-400 ml-1"
+                          >
+                            ✕
+                          </button>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 )}
               </div>
@@ -399,7 +621,7 @@ export default function VendorProductsPage() {
                   disabled={submitting}
                   className="flex-1 bg-amber-400 text-black py-2 rounded-xl font-semibold hover:bg-amber-300 transition disabled:opacity-50"
                 >
-                  {submitting ? "..." : "Save"}
+                  {submitting ? "..." : "Save Product"}
                 </button>
                 <button
                   onClick={resetForm}
@@ -413,6 +635,7 @@ export default function VendorProductsPage() {
         </div>
       )}
 
+      {/* Main Table Screen Layout */}
       <div className="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden">
         <table className="w-full">
           <thead>
@@ -433,7 +656,7 @@ export default function VendorProductsPage() {
               >
                 <td className="p-4">
                   <div className="relative w-12 h-12 bg-zinc-800 rounded-lg overflow-hidden">
-                    {product.images[0] ? (
+                    {product.images?.[0] ? (
                       <Image
                         src={product.images[0]}
                         alt={product.title}
