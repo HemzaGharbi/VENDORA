@@ -24,7 +24,9 @@
     "registerError": "Email already exists",
     "USER": "Customer",
     "VENDOR": "Seller",
-    "AccountType": "Account Type"
+    "AccountType": "Account Type",
+    "storeNameRequired": "store name is required",
+    "StoreName": "Store Name"
   },
   "home": {
     "title": "Welcome to Vendora",

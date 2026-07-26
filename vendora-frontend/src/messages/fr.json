@@ -24,7 +24,9 @@
     "registerError": "Email déjà utilisé",
     "USER": "Client",
     "VENDOR": "Vendeur",
-    "AccountType": "Type de compte"
+    "AccountType": "Type de compte",
+    "storeNameRequired": "le nom du magasin est requis",
+    "StoreName": "Nom du magasin"
   },
 
   "home": {

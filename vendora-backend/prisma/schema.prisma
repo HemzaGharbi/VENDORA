@@ -32,6 +32,7 @@ model User {
   email     String   @unique
   phone     BigInt
   password  String
+  storeName String?
   role      Role     @default(USER)
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("update_at")

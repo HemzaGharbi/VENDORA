@@ -24,7 +24,9 @@
     "registerError": "البريد الإلكتروني مستخدم بالفعل",
     "USER": "زبون",
     "VENDOR": "بائع",
-    "AccountType": "نوع الحساب"
+    "AccountType": "نوع الحساب",
+    "storeNameRequired": "اسم المتجر مطلوب",
+    "StoreName": "اسم المتجر"
   },
 
   "home": {

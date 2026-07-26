@@ -9,12 +9,15 @@ import { useRouter } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
 import Link from "next/link";
 import { toast } from "sonner";
+import { useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
 
 export default function RegisterPage() {
   const t = useTranslations("auth");
   const locale = useLocale();
   const router = useRouter();
   const { setAuth } = useAuthStore();
+  const [showPassword, setShowPassword] = useState(false);
 
   const RegisterSchema = z.object({
     email: z.email(t("invalidEmail")),
@@ -99,12 +102,26 @@ export default function RegisterPage() {
             <label className="block text-sm font-medium mb-1">
               {t("password")}
             </label>
-            <input
-              {...register("password")}
-              type="password"
-              placeholder="••••••••"
-              className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-black"
-            />
+            <div className="w-full border rounded-lg px-4 py-2 focus focus:ring-2 focus:ring-black">
+              <input
+                {...register("password")}
+                type={showPassword ? "text" : "password"}
+                placeholder="••••••••"
+                className="w-83"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className=""
+              >
+                {showPassword ? (
+                  <Eye className="h-4 w-4" />
+                ) : (
+                  <EyeOff className="h-4 w-4" />
+                )}
+              </button>
+            </div>
+
             {errors.password && (
               <p className="text-red-500 text-sm mt-1">
                 {errors.password.message}
@@ -119,7 +136,7 @@ export default function RegisterPage() {
           )}
           <div>
             <label className="block text-sm font-medium mb-1">
-            {t("AccountType")}
+              {t("AccountType")}
             </label>
             <select
               {...register("role")}
@@ -141,8 +158,11 @@ export default function RegisterPage() {
         </form>
 
         <p className="text-center text-sm mt-4 gap-2">
-           {t("haveAccount")}{" "}
-          <Link href={`/${locale}/login`} className="font-semibold p-4 underline">
+          {t("haveAccount")}{" "}
+          <Link
+            href={`/${locale}/login`}
+            className="font-semibold p-4 underline"
+          >
             {t("login")}
           </Link>
         </p>
