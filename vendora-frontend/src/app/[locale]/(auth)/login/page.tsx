@@ -87,12 +87,12 @@ export default function LoginPage() {
             <label className="block text-sm font-medium mb-1">
               {t("password")}
             </label>
-            <div>
+            <div className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-black">
               <input
                 {...register("password")}
-                type="password"
+                type={showPassword ? "text" : "password"}
                 placeholder="••••••••"
-                className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-black"
+                className="w-83"
               />
               <button
                 type="button"
