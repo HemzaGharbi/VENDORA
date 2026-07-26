@@ -52,9 +52,11 @@ export class CartService {
       where: { id: dto.productId },
       include: { variants: true },
     });
-    if (!product) throw new NotFoundException('Product not found');
 
-    // ✅ تحقق من الـ stock حسب وجود variant أو لا
+    if (!product || product.isDeleted) {
+      throw new NotFoundException('Product not found');
+    }
+
     if (dto.variantId) {
       const variant = await this.prisma.productVariant.findUnique({
         where: { id: dto.variantId },
@@ -109,6 +111,12 @@ export class CartService {
       include: { product: true, variant: true },
     });
     if (!item) throw new NotFoundException('Item not found in cart');
+
+    if (item.product.isDeleted) {
+      throw new BadRequestException(
+        'This product is no longer available. Please remove it from your cart.',
+      );
+    }
 
     return this.prisma.cartItem.update({
       where: { id: itemId },

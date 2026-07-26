@@ -42,7 +42,6 @@ export class ProductsRepository {
 
     const skip = (page - 1) * limit;
 
-    // ✅ استبعاد المنتجات المحذوفة (soft-deleted) من كل نتائج findAll
     const where: any = { isDeleted: false };
 
     if (search) {
@@ -87,7 +86,6 @@ export class ProductsRepository {
   }
 
   async findOne(id: string): Promise<Product | null> {
-    // ✅ استخدمنا findFirst بدل findUnique عشان نقدر نضيف شرط isDeleted
     return this.prisma.product.findFirst({
       where: { id, isDeleted: false },
       include: { category: true, variants: true },
@@ -112,15 +110,22 @@ export class ProductsRepository {
   }
 
   async delete(id: string): Promise<Product> {
-    return this.prisma.product.update({
-      where: { id },
-      data: { isDeleted: true },
+    return this.prisma.$transaction(async (tx) => {
+      const product = await tx.product.update({
+        where: { id },
+        data: { isDeleted: true },
+      });
+
+      await tx.cartItem.deleteMany({ where: { productId: id } });
+      await tx.wishlist.deleteMany({ where: { productId: id } });
+
+      return product;
     });
   }
 
   async getVendorProducts(vendorId: string) {
     return this.prisma.product.findMany({
-      where: { vendorId },
+      where: { vendorId, isDeleted: false },
       include: {
         category: true,
         variants: true,
@@ -133,9 +138,7 @@ export class ProductsRepository {
     const orderItems = await this.prisma.orderItem.findMany({
       where: {
         product: { vendorId },
-        order: {
-          status: { not: 'CANCELLED' },
-        },
+        order: { status: { not: 'CANCELLED' } },
       },
       include: {
         order: true,
@@ -145,7 +148,7 @@ export class ProductsRepository {
 
     let totalRevenue = 0;
     let totalSold = 0;
-    const pendingOrderIds = new Set<string>();
+    const uniqueOrderIds = new Set<string>();
 
     orderItems.forEach((item) => {
       totalRevenue += item.price * item.quantity;
@@ -154,7 +157,7 @@ export class ProductsRepository {
         item.order.status === 'PENDING' ||
         item.order.status === 'CONFIRMED'
       ) {
-        pendingOrderIds.add(item.orderId);
+        uniqueOrderIds.add(item.orderId);
       }
     });
 
@@ -174,7 +177,7 @@ export class ProductsRepository {
       metrics: {
         totalRevenue,
         totalProductsSold: totalSold,
-        pendingOrders: pendingOrderIds.size,
+        pendingOrders: uniqueOrderIds.size,
       },
       recentSales,
     };

@@ -61,83 +61,85 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-white">
-      <div className="bg-white p-8 rounded-2xl shadow-md w-full max-w-md">
-        <h1 className="text-2xl font-bold text-center mb-6">{t("login")}</h1>
+    <div className="">
+      <div className="min-h-screen flex items-center justify-center bg-white">
+        <div className="bg-white p-8 rounded-2xl shadow-md w-full max-w-md">
+          <h1 className="text-2xl font-bold text-center mb-6">{t("login")}</h1>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium mb-1">
-              {t("email")}
-            </label>
-            <input
-              {...register("email")}
-              type="email"
-              placeholder="email@example.com"
-              className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-black"
-            />
-            {errors.email && (
-              <p className="text-red-500 text-sm mt-1">
-                {errors.email.message}
-              </p>
-            )}
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium mb-1">
-              {t("password")}
-            </label>
-            <div className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-black">
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium mb-1">
+                {t("email")}
+              </label>
               <input
-                {...register("password")}
-                type={showPassword ? "text" : "password"}
-                placeholder="••••••••"
-                className="w-83"
+                {...register("email")}
+                type="email"
+                placeholder="email@example.com"
+                className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-black"
               />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className=""
-              >
-                {showPassword ? (
-                  <Eye className="h-4 w-4" />
-                ) : (
-                  <EyeOff className="h-4 w-4" />
-                )}
-              </button>
+              {errors.email && (
+                <p className="text-red-500 text-sm mt-1">
+                  {errors.email.message}
+                </p>
+              )}
             </div>
 
-            {errors.password && (
-              <p className="text-red-500 text-sm mt-1">
-                {errors.password.message}
+            <div>
+              <label className="block text-sm font-medium mb-1">
+                {t("password")}
+              </label>
+              <div className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-black">
+                <input
+                  {...register("password")}
+                  type={showPassword ? "text" : "password"}
+                  placeholder="••••••••"
+                  className="w-83"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className=""
+                >
+                  {showPassword ? (
+                    <Eye className="h-4 w-4" />
+                  ) : (
+                    <EyeOff className="h-4 w-4" />
+                  )}
+                </button>
+              </div>
+
+              {errors.password && (
+                <p className="text-red-500 text-sm mt-1">
+                  {errors.password.message}
+                </p>
+              )}
+            </div>
+
+            {errors.root && (
+              <p className="text-red-500 text-sm text-center">
+                {errors.root.message}
               </p>
             )}
-          </div>
 
-          {errors.root && (
-            <p className="text-red-500 text-sm text-center">
-              {errors.root.message}
-            </p>
-          )}
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="w-full bg-black text-white py-2 rounded-lg hover:bg-gray-800 transition disabled:opacity-50"
+            >
+              {isSubmitting ? "..." : t("login")}
+            </button>
+          </form>
 
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full bg-black text-white py-2 rounded-lg hover:bg-gray-800 transition disabled:opacity-50"
-          >
-            {isSubmitting ? "..." : t("login")}
-          </button>
-        </form>
-
-        <p className="text-center text-sm mt-4">
-          {t("noAccount")}{" "}
-          <Link
-            href={`/${locale}/register`}
-            className="font-semibold underline"
-          >
-            {t("register")}
-          </Link>
-        </p>
+          <p className="text-center text-sm mt-4">
+            {t("noAccount")}{" "}
+            <Link
+              href={`/${locale}/register`}
+              className="font-semibold underline"
+            >
+              {t("register")}
+            </Link>
+          </p>
+        </div>
       </div>
     </div>
   );

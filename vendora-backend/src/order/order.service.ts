@@ -40,6 +40,14 @@ export class OrderService {
       throw new BadRequestException('Cart is empty');
     }
 
+    const deletedItems = cart.items.filter((item) => item.product.isDeleted);
+    if (deletedItems.length > 0) {
+      const titles = deletedItems.map((item) => item.product.title).join(', ');
+      throw new BadRequestException(
+        `The following items are no longer available and must be removed from your cart: ${titles}`,
+      );
+    }
+
     const totalPrice = cart.items.reduce((sum, item) => {
       return sum + item.product.price * item.quantity;
     }, 0);
@@ -63,7 +71,11 @@ export class OrderService {
           const dbProduct = await tx.product.findUnique({
             where: { id: item.productId },
           });
-          if (!dbProduct || dbProduct.stock < item.quantity) {
+          if (
+            !dbProduct ||
+            dbProduct.isDeleted ||
+            dbProduct.stock < item.quantity
+          ) {
             throw new BadRequestException(
               `Not enough stock for ${item.product.title}`,
             );
@@ -154,7 +166,7 @@ export class OrderService {
         items: {
           include: {
             product: true,
-            variant: true, // ✅
+            variant: true,
           },
         },
       },
@@ -169,7 +181,7 @@ export class OrderService {
         items: {
           include: {
             product: true,
-            variant: true, // ✅
+            variant: true,
           },
         },
       },
@@ -195,7 +207,7 @@ export class OrderService {
           },
           include: {
             product: true,
-            variant: true, // ✅
+            variant: true,
           },
         },
       },
@@ -218,7 +230,7 @@ export class OrderService {
         items: {
           include: {
             product: true,
-            variant: true, // ✅
+            variant: true,
           },
         },
       },

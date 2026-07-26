@@ -12,7 +12,10 @@ export class WishlistService {
 
   async getWishlist(userId: string) {
     return await this.prisma.wishlist.findMany({
-      where: { userId },
+      where: {
+        userId,
+        product: { isDeleted: false },
+      },
       include: { product: true },
       orderBy: { createdAt: 'desc' },
     });
@@ -22,7 +25,10 @@ export class WishlistService {
     const product = await this.prisma.product.findUnique({
       where: { id: dto.productId },
     });
-    if (!product) throw new NotFoundException('Product not found');
+
+    if (!product || product.isDeleted) {
+      throw new NotFoundException('Product not found');
+    }
 
     const existing = await this.prisma.wishlist.findUnique({
       where: {

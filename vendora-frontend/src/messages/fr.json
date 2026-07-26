@@ -185,5 +185,21 @@
     "price": "Prix",
     "status": "Statut",
     "date": "Date"
+  },
+
+  "footer": {
+    "tagline": "La marketplace simple qui connecte marques, outils marketing et boutiques.",
+    "company": "Entreprise",
+    "howItWorks": "Comment ça marche",
+    "buyerProtection": "Protection acheteur",
+    "categories": "Catégories",
+    "orderTracking": "Suivi de commande",
+    "support": "Support",
+    "contactUs": "Nous contacter",
+    "faq": "FAQ",
+    "terms": "Conditions générales",
+    "privacy": "Politique de confidentialité",
+    "rightsReserved": "Tous droits réservés.",
+    "madeIn": "Fabriqué en Algérie 🇩🇿"
   }
 }

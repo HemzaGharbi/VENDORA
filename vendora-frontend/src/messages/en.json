@@ -185,5 +185,21 @@
     "price": "Price",
     "status": "Status",
     "date": "Date"
+  },
+
+  "footer": {
+    "tagline": "The effortless marketplace connecting brands, marketing tools, and stores.",
+    "company": "Company",
+    "howItWorks": "How it Works",
+    "buyerProtection": "Buyer Protection",
+    "categories": "Categories",
+    "orderTracking": "Order Tracking",
+    "support": "Support",
+    "contactUs": "Contact Us",
+    "faq": "FAQ",
+    "terms": "Terms & Conditions",
+    "privacy": "Privacy Policy",
+    "rightsReserved": "All rights reserved.",
+    "madeIn": "Made in Algeria 🇩🇿"
   }
 }
