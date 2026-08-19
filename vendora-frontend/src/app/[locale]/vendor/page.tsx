@@ -64,21 +64,21 @@ export default function VendorDashboardPage() {
       label: t("totalRevenue"),
       value: `${(data.metrics.totalRevenue ?? 0).toFixed(2)} DZ`,
       icon: DollarSign,
-      color: "text-amber-400",
+      color: "text-green-600",
       bg: "bg-amber-400/10",
     },
     {
       label: t("totalSold"),
       value: data.metrics.totalProductsSold,
       icon: Package,
-      color: "text-blue-400",
+      color: "text-blue-600",
       bg: "bg-blue-400/10",
     },
     {
       label: t("pendingOrders"),
       value: data.metrics.pendingOrders,
       icon: Clock,
-      color: "text-yellow-400",
+      color: "text-yellow-500",
       bg: "bg-yellow-400/10",
     },
   ];
@@ -119,19 +119,19 @@ export default function VendorDashboardPage() {
           <table className="w-full">
             <thead>
               <tr className="border-b border-zinc-800">
-                <th className="text-left p-4 text-blue-600 text-sm">
+                <th className="text-left p-4 text-amber-500 text-sm">
                   {t("product")}
                 </th>
-                <th className="text-left p-4 text-blue-600 text-sm">
+                <th className="text-left p-4 text-amber-500 text-sm">
                   {t("quantity")}
                 </th>
-                <th className="text-left p-4 text-blue-600 text-sm">
+                <th className="text-left p-4 text-amber-500 text-sm">
                   {t("price")}
                 </th>
-                <th className="text-left p-4 text-blue-600 text-sm">
+                <th className="text-left p-4 text-amber-500 text-sm">
                   {t("status")}
                 </th>
-                <th className="text-left p-4 text-blue-600 text-sm">
+                <th className="text-left p-4 text-amber-500 text-sm">
                   {t("date")}
                 </th>
               </tr>
@@ -144,8 +144,8 @@ export default function VendorDashboardPage() {
                 >
                   <td className="p-4 text-zinc-700">{sale.productTitle}</td>
                   <td className="p-4 text-zinc-700">{sale.quantity}</td>
-                  <td className="p-4 text-amber-400 font-semibold">
-                    ${sale.price}
+                  <td className="p-4 text-blue-600 font-semibold">
+                    {sale.price} DZ
                   </td>
                   <td className="p-4">
                     <span

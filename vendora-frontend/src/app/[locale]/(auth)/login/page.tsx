@@ -11,6 +11,7 @@ import Link from "next/link";
 import { toast } from "sonner";
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
+import BackToPreviewPage from "@/components/backButtom";
 
 export default function LoginPage() {
   const t = useTranslations("auth");
@@ -61,7 +62,8 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="">
+    <div>
+      <BackToPreviewPage />
       <div className="min-h-screen flex items-center justify-center bg-white">
         <div className="bg-white p-8 rounded-2xl shadow-md w-full max-w-md">
           <h1 className="text-2xl font-bold text-center mb-6">{t("login")}</h1>
@@ -88,25 +90,24 @@ export default function LoginPage() {
               <label className="block text-sm font-medium mb-1">
                 {t("password")}
               </label>
-              <div className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-black">
-                <input
-                  {...register("password")}
-                  type={showPassword ? "text" : "password"}
-                  placeholder="••••••••"
-                  className="w-83"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className=""
-                >
-                  {showPassword ? (
-                    <Eye className="h-4 w-4" />
-                  ) : (
-                    <EyeOff className="h-4 w-4" />
-                  )}
-                </button>
-              </div>
+
+              <input
+                {...register("password")}
+                type={showPassword ? "text" : "password"}
+                placeholder="••••••••"
+                className="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-black"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="p-2"
+              >
+                {showPassword ? (
+                  <Eye className="h-4 w-4" />
+                ) : (
+                  <EyeOff className="h-4 w-4" />
+                )}
+              </button>
 
               {errors.password && (
                 <p className="text-red-500 text-sm mt-1">
