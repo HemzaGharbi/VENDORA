@@ -30,7 +30,7 @@
   },
 
   "home": {
-    "title": "مرحباً بك في فيندورا",
+    "title": "مرحبًا بكم في متجر الجزائر",
     "subtitle": "اكتشف منتجات رائعة بأسعار مميزة",
     "shopNow": "تسوق الآن",
     "fastDelivery": "توصيل سريع",
@@ -170,7 +170,7 @@
     "continueShopping": "متابعة التسوق",
     "RemovedFromWishlist": "تمت الإزالة من قائمة الرغبات",
     "FailedToRemoveItem": "فشل في إزالة العنصر",
-    "AddedToWishlist": "added to wishlist"
+    "AddedToWishlist": "أُضيف إلى قائمة الرغبات"
   },
 
   "vendor": {

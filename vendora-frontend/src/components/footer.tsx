@@ -19,7 +19,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="md:col-span-2">
             <h2 className="text-2xl font-extrabold text-amber-400 mb-3">
-              VENDORA <span className="text-white">DZ OFFICIEL</span>
+              DZ SHOP <span className="text-white"> OFFICIEL</span>
             </h2>
             <p className="text-zinc-400 text-sm leading-relaxed max-w-sm">
               {t("tagline")}

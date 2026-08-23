@@ -30,7 +30,6 @@ export default function Navbar() {
     try {
       await authApi.logout();
     } catch {
-      // ignore
     } finally {
       logout();
       setMobileMenuOpen(false);
@@ -44,35 +43,15 @@ export default function Navbar() {
     <nav className="bg-white text-black border-b border-gray-200 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between h-14">
-          {/* Left - Logo + Categories (Desktop only) */}
           <div className="flex items-center gap-8">
             <Link
               href={`/${locale}`}
               className="text-xl font-black tracking-widest mr-4"
             >
-              VENDORA
+              ALGERIA <span className="text-amber-400">SHOP</span>
             </Link>
 
-            {/* Desktop Categories */}
             <div className="hidden md:flex items-center gap-8">
-              <Link
-                href={`/${locale}/products?category=women`}
-                className="text-xs font-bold tracking-widest hover:text-gray-600 transition uppercase"
-              >
-                {t("women")}
-              </Link>
-              <Link
-                href={`/${locale}/products?category=men`}
-                className="text-xs font-semibold tracking-widest text-gray-500 hover:text-black transition uppercase"
-              >
-                {t("men")}
-              </Link>
-              <Link
-                href={`/${locale}/products?category=kids`}
-                className="text-xs font-semibold tracking-widest text-gray-500 hover:text-black transition uppercase"
-              >
-                {t("kids")}
-              </Link>
               <Link
                 href={`/${locale}/products`}
                 className="text-xs font-semibold tracking-widest text-gray-500 hover:text-black transition uppercase"
@@ -82,7 +61,6 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* Right - Icons (Desktop) */}
           <div className="hidden md:flex items-center gap-5">
             <LanguageSwitcher />
 
@@ -166,7 +144,6 @@ export default function Navbar() {
             )}
           </div>
 
-          {/* Right - Mobile Burger Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="md:hidden text-black"
@@ -175,7 +152,6 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* Search Bar (Desktop) */}
         {searchOpen && (
           <div className="py-3 border-t border-gray-200 hidden md:block">
             <input
@@ -197,11 +173,9 @@ export default function Navbar() {
         )}
       </div>
 
-      {/* Mobile Menu */}
       {mobileMenuOpen && (
         <div className="md:hidden border-t border-gray-200 bg-white">
           <div className="px-6 py-4 space-y-1">
-            {/* Search */}
             <input
               type="text"
               placeholder={t("search")}
@@ -217,33 +191,10 @@ export default function Navbar() {
               className="w-full bg-gray-100 text-black px-4 py-2 rounded-lg text-sm mb-4 focus:outline-none focus:ring-1 focus:ring-gray-400"
             />
 
-            {/* Language */}
             <div className="pb-3 mb-3 border-b border-gray-200">
               <LanguageSwitcher />
             </div>
 
-            {/* Categories */}
-            <Link
-              onClick={closeMenu}
-              href={`/${locale}/products?category=women`}
-              className="flex items-center gap-3 py-3 text-sm font-medium text-gray-700 hover:text-amber-600 transition"
-            >
-              {t("women")}
-            </Link>
-            <Link
-              onClick={closeMenu}
-              href={`/${locale}/products?category=men`}
-              className="flex items-center gap-3 py-3 text-sm font-medium text-gray-700 hover:text-amber-600 transition"
-            >
-              {t("men")}
-            </Link>
-            <Link
-              onClick={closeMenu}
-              href={`/${locale}/products?category=kids`}
-              className="flex items-center gap-3 py-3 text-sm font-medium text-gray-700 hover:text-amber-600 transition"
-            >
-              {t("kids")}
-            </Link>
             <Link
               onClick={closeMenu}
               href={`/${locale}/products`}
